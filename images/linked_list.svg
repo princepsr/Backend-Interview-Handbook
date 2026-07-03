@@ -1,214 +1,277 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!-- Created with Inkscape (http://www.inkscape.org/) -->
-<svg
-   xmlns:dc="http://purl.org/dc/elements/1.1/"
-   xmlns:cc="http://web.resource.org/cc/"
-   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-   xmlns:svg="http://www.w3.org/2000/svg"
-   xmlns="http://www.w3.org/2000/svg"
-   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
-   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
-   width="408"
-   height="41"
-   id="svg2"
-   sodipodi:version="0.32"
-   inkscape:version="0.45"
-   sodipodi:docbase="/home/lasindi/Desktop"
-   sodipodi:docname="singly-linked-list.svg"
-   inkscape:output_extension="org.inkscape.output.svg.inkscape"
-   version="1.0"
-   sodipodi:modified="true">
-  <defs
-     id="defs4" />
-  <sodipodi:namedview
-     id="base"
-     pagecolor="#ffffff"
-     bordercolor="#666666"
-     borderopacity="1.0"
-     gridtolerance="10000"
-     guidetolerance="10"
-     objecttolerance="10"
-     inkscape:pageopacity="0.0"
-     inkscape:pageshadow="2"
-     inkscape:zoom="2.8284272"
-     inkscape:cx="207.07407"
-     inkscape:cy="39.331288"
-     inkscape:document-units="px"
-     inkscape:current-layer="layer1"
-     inkscape:window-width="1600"
-     inkscape:window-height="1125"
-     inkscape:window-x="0"
-     inkscape:window-y="25"
-     width="350px"
-     height="60.000019px"
-     showgrid="false"
-     showguides="false" />
-  <metadata
-     id="metadata7">
-    <rdf:RDF>
-      <cc:Work
-         rdf:about="">
-        <dc:format>image/svg+xml</dc:format>
-        <dc:type
-           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
-      </cc:Work>
-    </rdf:RDF>
-  </metadata>
-  <g
-     inkscape:label="Layer 1"
-     inkscape:groupmode="layer"
-     id="layer1"
-     style="display:inline"
-     transform="translate(21.124908,-1018.9872)">
-    <rect
-       style="color:#000000;fill:#b3b3b3;fill-opacity:0;fill-rule:nonzero;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;marker:none;marker-start:none;marker-mid:none;marker-end:none;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;visibility:visible;display:inline;overflow:visible;enable-background:accumulate"
-       id="rect2160"
-       width="40"
-       height="40"
-       x="-20.624908"
-       y="1019.4872" />
-    <text
-       xml:space="preserve"
-       style="font-size:25.22813034px;font-style:normal;font-weight:normal;text-align:center;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;display:inline;font-family:Bitstream Vera Sans"
-       x="-0.73485488"
-       y="1060.7592"
-       id="text4108"
-       transform="scale(1.0114576,0.9886722)"><tspan
-         sodipodi:role="line"
-         id="tspan4110"
-         x="-0.73485561"
-         y="1060.7592">12</tspan></text>
-    <path
-       style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-       d="M 38.337482,1039.4872 C 98.000984,1039.4872 98.000984,1039.4872 98.000984,1039.4872"
-       id="path5097" />
-    <path
-       style="color:#000000;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:#000000;stroke-width:0.99120814;stroke-linecap:butt;stroke-linejoin:miter;marker:none;marker-start:none;marker-mid:none;marker-end:none;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;visibility:visible;display:inline;overflow:visible;enable-background:accumulate"
-       d="M 98.676487,1039.4872 C 98.676487,1039.4872 95.287958,1040.4023 91.423343,1042.3636 C 87.558729,1044.3252 79.667695,1049.1349 79.667695,1049.1349 L 84.476723,1039.4872 L 79.667695,1029.8395 C 79.667695,1029.8395 87.558729,1034.6493 91.423343,1036.6109 C 95.287958,1038.5722 98.676487,1039.4872 98.676487,1039.4872 z "
-       id="path5099"
-       sodipodi:nodetypes="czccczc" />
-    <rect
-       style="color:#000000;fill:#b3b3b3;fill-opacity:0;fill-rule:nonzero;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;marker:none;marker-start:none;marker-mid:none;marker-end:none;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;visibility:visible;display:inline;overflow:visible;enable-background:accumulate"
-       id="rect5282"
-       width="40"
-       height="40"
-       x="19.375092"
-       y="1019.4872" />
-    <rect
-       style="color:#000000;fill:#b3b3b3;fill-opacity:0;fill-rule:nonzero;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;marker:none;marker-start:none;marker-mid:none;marker-end:none;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;visibility:visible;display:inline;overflow:visible;enable-background:accumulate"
-       id="rect9262"
-       width="40"
-       height="40"
-       x="100.37509"
-       y="1019.4872" />
-    <text
-       xml:space="preserve"
-       style="font-size:25.22813034px;font-style:normal;font-weight:normal;text-align:center;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;display:inline;font-family:Bitstream Vera Sans"
-       x="118.89449"
-       y="1060.7592"
-       id="text9264"
-       transform="scale(1.0114576,0.9886722)"><tspan
-         sodipodi:role="line"
-         id="tspan9266"
-         x="118.89449"
-         y="1060.7592">99</tspan></text>
-    <path
-       style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;display:inline"
-       d="M 159.33748,1039.4872 C 219.00098,1039.4872 219.00098,1039.4872 219.00098,1039.4872"
-       id="path9268" />
-    <path
-       style="color:#000000;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:#000000;stroke-width:0.99120814;stroke-linecap:butt;stroke-linejoin:miter;marker:none;marker-start:none;marker-mid:none;marker-end:none;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;visibility:visible;display:inline;overflow:visible;enable-background:accumulate"
-       d="M 221.6762,1039.4872 C 221.6762,1039.4872 218.28767,1040.4023 214.42305,1042.3636 C 210.55844,1044.3252 202.66741,1049.1349 202.66741,1049.1349 L 207.47643,1039.4872 L 202.66741,1029.8395 C 202.66741,1029.8395 210.55844,1034.6493 214.42305,1036.6109 C 218.28767,1038.5722 221.6762,1039.4872 221.6762,1039.4872 z "
-       id="path9270"
-       sodipodi:nodetypes="czccczc" />
-    <rect
-       style="color:#000000;fill:#b3b3b3;fill-opacity:0;fill-rule:nonzero;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;marker:none;marker-start:none;marker-mid:none;marker-end:none;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;visibility:visible;display:inline;overflow:visible;enable-background:accumulate"
-       id="rect9272"
-       width="40"
-       height="40"
-       x="140.37509"
-       y="1019.4872" />
-    <rect
-       style="color:#000000;fill:#b3b3b3;fill-opacity:0;fill-rule:nonzero;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;marker:none;marker-start:none;marker-mid:none;marker-end:none;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;visibility:visible;display:inline;overflow:visible;enable-background:accumulate"
-       id="rect9276"
-       width="40"
-       height="40"
-       x="223.37509"
-       y="1019.4872" />
-    <text
-       xml:space="preserve"
-       style="font-size:25.22813034px;font-style:normal;font-weight:normal;text-align:center;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;display:inline;font-family:Bitstream Vera Sans"
-       x="240.50117"
-       y="1060.7592"
-       id="text9278"
-       transform="scale(1.0114576,0.9886722)"><tspan
-         sodipodi:role="line"
-         id="tspan9280"
-         x="240.50117"
-         y="1060.7592">37</tspan></text>
-    <rect
-       style="color:#000000;fill:#b3b3b3;fill-opacity:0;fill-rule:nonzero;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;marker:none;marker-start:none;marker-mid:none;marker-end:none;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;visibility:visible;display:inline;overflow:visible;enable-background:accumulate"
-       id="rect9286"
-       width="40"
-       height="40"
-       x="263.37509"
-       y="1019.4872" />
-    <path
-       style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;display:inline"
-       d="M 282.33711,1039.4872 C 342.00061,1039.4872 342.00061,1039.4872 342.00061,1039.4872"
-       id="path2198" />
-    <path
-       style="color:#000000;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:#000000;stroke-width:0.99120814;stroke-linecap:butt;stroke-linejoin:miter;marker:none;marker-start:none;marker-mid:none;marker-end:none;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;visibility:visible;display:inline;overflow:visible;enable-background:accumulate"
-       d="M 344.67583,1039.4872 C 344.67583,1039.4872 341.2873,1040.4023 337.42268,1042.3636 C 333.55807,1044.3252 325.66704,1049.1349 325.66704,1049.1349 L 330.47606,1039.4872 L 325.66704,1029.8395 C 325.66704,1029.8395 333.55807,1034.6493 337.42268,1036.6109 C 341.2873,1038.5722 344.67583,1039.4872 344.67583,1039.4872 z "
-       id="path2200"
-       sodipodi:nodetypes="czccczc" />
-    <g
-       id="g2213">
-      <rect
-         y="1019.4872"
-         x="346.37509"
-         height="40"
-         width="40"
-         id="rect2202"
-         style="color:#000000;fill:#b3b3b3;fill-opacity:0;fill-rule:nonzero;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;marker:none;marker-start:none;marker-mid:none;marker-end:none;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;visibility:visible;display:inline;overflow:visible;enable-background:accumulate" />
-      <path
-         id="path2209"
-         d="M 346.37509,1019.4872 C 385.97307,1059.0851 386.14985,1059.2619 386.14985,1059.2619"
-         style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
-      <path
-         id="path2211"
-         d="M 386.37509,1019.4872 C 346.77711,1059.0851 346.60033,1059.2619 346.60033,1059.2619"
-         style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;display:inline" />
-    </g>
-    <path
-       sodipodi:type="arc"
-       style="color:#000000;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:#000000;stroke-width:0;stroke-linecap:butt;stroke-linejoin:miter;marker:none;marker-start:none;marker-mid:none;marker-end:none;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;visibility:visible;display:inline;overflow:visible;enable-background:accumulate"
-       id="path6449"
-       sodipodi:cx="21"
-       sodipodi:cy="18.5"
-       sodipodi:rx="6"
-       sodipodi:ry="6"
-       d="M 27 18.5 A 6 6 0 1 1  15,18.5 A 6 6 0 1 1  27 18.5 z"
-       transform="matrix(1,0,0,-1,18.375092,1057.9872)" />
-    <path
-       sodipodi:type="arc"
-       style="color:#000000;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:#000000;stroke-width:0;stroke-linecap:butt;stroke-linejoin:miter;marker:none;marker-start:none;marker-mid:none;marker-end:none;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;visibility:visible;display:inline;overflow:visible;enable-background:accumulate"
-       id="path2339"
-       sodipodi:cx="21"
-       sodipodi:cy="18.5"
-       sodipodi:rx="6"
-       sodipodi:ry="6"
-       d="M 27 18.5 A 6 6 0 1 1  15,18.5 A 6 6 0 1 1  27 18.5 z"
-       transform="matrix(1,0,0,-1,139.37509,1057.9872)" />
-    <path
-       sodipodi:type="arc"
-       style="color:#000000;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:#000000;stroke-width:0;stroke-linecap:butt;stroke-linejoin:miter;marker:none;marker-start:none;marker-mid:none;marker-end:none;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;visibility:visible;display:inline;overflow:visible;enable-background:accumulate"
-       id="path2341"
-       sodipodi:cx="21"
-       sodipodi:cy="18.5"
-       sodipodi:rx="6"
-       sodipodi:ry="6"
-       d="M 27 18.5 A 6 6 0 1 1  15,18.5 A 6 6 0 1 1  27 18.5 z"
-       transform="matrix(1,0,0,-1,262.37509,1057.9872)" />
+<svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" font-family="'Segoe UI', system-ui, sans-serif">
+  <defs>
+    <style>
+      /* ── TIMING (total loop = 9s)
+         0–1.5s   : idle, show full list  [A→B→C→D→null]
+         1.5–3s   : TRAVERSE — pointer hops A→B→C→D
+         3–4.5s   : INSERT — new node E inserted between B and C
+         4.5–6s   : show updated list [A→B→E→C→D→null]
+         6–7.5s   : DELETE — node C removed
+         7.5–9s   : show final list [A→B→E→D→null], then reset
+      */
+
+      /* ── background ── */
+      /* ── node boxes ── */
+      .node-rect { fill: #f1f5f9; stroke: #6366f1; stroke-width: 2; rx: 6; }
+      .node-data { fill: #1e293b; font-size: 14px; font-weight: 700; text-anchor: middle; }
+      .node-next { fill: #64748b; font-size: 9px; text-anchor: middle; }
+      .next-box  { fill: #e0e7ff; stroke: #6366f1; stroke-width: 1.5; }
+      .arrow-line { stroke: #6366f1; stroke-width: 2; fill: none; }
+
+      /* ── TRAVERSE pointer ── */
+      #ptr-group { opacity: 0; animation: ptrAnim 9s linear infinite; }
+      @keyframes ptrAnim {
+        0%,   16%  { opacity: 0; transform: translateX(0px);   }
+        17%        { opacity: 1; transform: translateX(0px);   }
+        25%        { opacity: 1; transform: translateX(0px);   }
+        30%        { opacity: 1; transform: translateX(140px);  }
+        38%        { opacity: 1; transform: translateX(140px);  }
+        43%        { opacity: 1; transform: translateX(280px);  }
+        51%        { opacity: 1; transform: translateX(280px);  }
+        56%        { opacity: 1; transform: translateX(420px);  }
+        63%        { opacity: 1; transform: translateX(420px);  }
+        66%        { opacity: 0; transform: translateX(420px);  }
+        100%       { opacity: 0; transform: translateX(0px);   }
+      }
+
+      /* ── INSERT: new node slides in ── */
+      #insert-node { opacity: 0; animation: insertAnim 9s linear infinite; }
+      @keyframes insertAnim {
+        0%,  33%  { opacity: 0; transform: translateY(-40px); }
+        38%        { opacity: 1; transform: translateY(0px);   }
+        88%        { opacity: 1; transform: translateY(0px);   }
+        94%        { opacity: 0; transform: translateY(0px);   }
+        100%       { opacity: 0; transform: translateY(-40px); }
+      }
+
+      /* ── INSERT arrow: B→E ── */
+      #arrow-be { opacity: 0; animation: arrowBE 9s linear infinite; }
+      @keyframes arrowBE {
+        0%,  37%  { opacity: 0; }
+        40%        { opacity: 1; }
+        88%        { opacity: 1; }
+        94%        { opacity: 0; }
+        100%       { opacity: 0; }
+      }
+
+      /* ── INSERT arrow: E→C ── */
+      #arrow-ec { opacity: 0; animation: arrowEC 9s linear infinite; }
+      @keyframes arrowEC {
+        0%,  37%  { opacity: 0; }
+        40%        { opacity: 1; }
+        66%        { opacity: 1; }   /* fades when C deleted */
+        72%        { opacity: 0; }
+        100%       { opacity: 0; }
+      }
+
+      /* ── original B→C arrow: hidden after insert ── */
+      #arrow-bc-orig { animation: arrowBCorig 9s linear infinite; }
+      @keyframes arrowBCorig {
+        0%,  38%  { opacity: 1; }
+        40%        { opacity: 0; }
+        100%       { opacity: 0; }
+      }
+
+      /* ── DELETE: node C strike-through ── */
+      #delete-node-c { animation: deleteC 9s linear infinite; }
+      @keyframes deleteC {
+        0%,  66%  { opacity: 1; }
+        72%        { opacity: 0; }
+        100%       { opacity: 0; }
+      }
+
+      #delete-label { opacity: 0; animation: deleteLbl 9s linear infinite; }
+      @keyframes deleteLbl {
+        0%,  66%  { opacity: 0; }
+        68%        { opacity: 1; }
+        72%        { opacity: 0; }
+        100%       { opacity: 0; }
+      }
+
+      /* ── E→D arrow appears after C deleted ── */
+      #arrow-ed { opacity: 0; animation: arrowED 9s linear infinite; }
+      @keyframes arrowED {
+        0%,  71%  { opacity: 0; }
+        73%        { opacity: 1; }
+        94%        { opacity: 1; }
+        96%        { opacity: 0; }
+        100%       { opacity: 0; }
+      }
+
+      /* ── STEP LABEL ── */
+      #lbl-traverse { opacity: 0; animation: lblT 9s linear infinite; }
+      @keyframes lblT {
+        0%,  15%  { opacity: 0; }
+        17%        { opacity: 1; }
+        32%        { opacity: 1; }
+        34%        { opacity: 0; }
+        100%       { opacity: 0; }
+      }
+      #lbl-insert { opacity: 0; animation: lblI 9s linear infinite; }
+      @keyframes lblI {
+        0%,  33%  { opacity: 0; }
+        35%        { opacity: 1; }
+        64%        { opacity: 1; }
+        66%        { opacity: 0; }
+        100%       { opacity: 0; }
+      }
+      #lbl-delete { opacity: 0; animation: lblD 9s linear infinite; }
+      @keyframes lblD {
+        0%,  64%  { opacity: 0; }
+        66%        { opacity: 1; }
+        88%        { opacity: 1; }
+        90%        { opacity: 0; }
+        100%       { opacity: 0; }
+      }
+
+      /* ── HEAD label pulse ── */
+      #head-label { animation: headPulse 9s linear infinite; }
+      @keyframes headPulse {
+        0%,100% { fill: #6366f1; }
+        17%,32% { fill: #4f46e5; }
+      }
+    </style>
+
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#6366f1"/>
+    </marker>
+    <marker id="arr-green" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#10b981"/>
+    </marker>
+    <marker id="arr-red" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#ef4444"/>
+    </marker>
+    <marker id="arr-ptr" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#f59e0b"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="760" height="300" fill="#f8fafc" rx="10"/>
+
+  <!-- Title -->
+  <text x="380" y="28" text-anchor="middle" fill="#1e293b" font-size="14" font-weight="700">Singly Linked List — Traverse, Insert, Delete</text>
+
+  <!-- ══════════════════════════════════════════
+       BASE NODES  (y=110, x starts at 60)
+       Node layout: [data(40) | next(30)] width=80, gap=60
+       Centers: A=100, B=240, C=380, D=520
+  ══════════════════════════════════════════ -->
+
+  <!-- HEAD label -->
+  <text id="head-label" x="100" y="82" text-anchor="middle" fill="#6366f1" font-size="11" font-weight="700">HEAD</text>
+  <line x1="100" y1="86" x2="100" y2="100" stroke="#6366f1" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- NODE A -->
+  <g id="node-a">
+    <rect x="60" y="100" width="50" height="40" fill="#f1f5f9" stroke="#6366f1" stroke-width="2" rx="6"/>
+    <rect x="110" y="100" width="30" height="40" fill="#e0e7ff" stroke="#6366f1" stroke-width="1.5" rx="0"/>
+    <text x="85" y="125" text-anchor="middle" fill="#1e293b" font-size="14" font-weight="700">A</text>
+    <text x="125" y="118" text-anchor="middle" fill="#64748b" font-size="8">next</text>
+  </g>
+
+  <!-- Arrow A→B -->
+  <line x1="140" y1="120" x2="198" y2="120" stroke="#6366f1" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- NODE B -->
+  <g id="node-b">
+    <rect x="200" y="100" width="50" height="40" fill="#f1f5f9" stroke="#6366f1" stroke-width="2" rx="6"/>
+    <rect x="250" y="100" width="30" height="40" fill="#e0e7ff" stroke="#6366f1" stroke-width="1.5" rx="0"/>
+    <text x="225" y="125" text-anchor="middle" fill="#1e293b" font-size="14" font-weight="700">B</text>
+    <text x="265" y="118" text-anchor="middle" fill="#64748b" font-size="8">next</text>
+  </g>
+
+  <!-- Arrow B→C (original, hidden after insert) -->
+  <line id="arrow-bc-orig" x1="280" y1="120" x2="338" y2="120" stroke="#6366f1" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- NODE C (deletable) -->
+  <g id="delete-node-c">
+    <rect x="340" y="100" width="50" height="40" fill="#f1f5f9" stroke="#6366f1" stroke-width="2" rx="6"/>
+    <rect x="390" y="100" width="30" height="40" fill="#e0e7ff" stroke="#6366f1" stroke-width="1.5" rx="0"/>
+    <text x="365" y="125" text-anchor="middle" fill="#1e293b" font-size="14" font-weight="700">C</text>
+    <text x="405" y="118" text-anchor="middle" fill="#64748b" font-size="8">next</text>
+    <!-- Arrow C→D -->
+    <line x1="420" y1="120" x2="478" y2="120" stroke="#6366f1" stroke-width="2" marker-end="url(#arr)"/>
+  </g>
+
+  <!-- DELETE label over C -->
+  <g id="delete-label">
+    <line x1="335" y1="98" x2="425" y2="148" stroke="#ef4444" stroke-width="2.5"/>
+    <line x1="425" y1="98" x2="335" y2="148" stroke="#ef4444" stroke-width="2.5"/>
+    <rect x="336" y="88" width="66" height="18" fill="#fef2f2" stroke="#ef4444" stroke-width="1" rx="3"/>
+    <text x="369" y="101" text-anchor="middle" fill="#ef4444" font-size="9" font-weight="700">DELETE</text>
+  </g>
+
+  <!-- NODE D -->
+  <g id="node-d">
+    <rect x="480" y="100" width="50" height="40" fill="#f1f5f9" stroke="#6366f1" stroke-width="2" rx="6"/>
+    <rect x="530" y="100" width="30" height="40" fill="#e0e7ff" stroke="#6366f1" stroke-width="1.5" rx="0"/>
+    <text x="505" y="125" text-anchor="middle" fill="#1e293b" font-size="14" font-weight="700">D</text>
+    <text x="545" y="118" text-anchor="middle" fill="#64748b" font-size="8">next</text>
+  </g>
+
+  <!-- Arrow D→null -->
+  <line x1="560" y1="120" x2="608" y2="120" stroke="#6366f1" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="610" y="108" width="36" height="24" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5" rx="4"/>
+  <text x="628" y="124" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="600">null</text>
+
+  <!-- ══════════════════════════════════════════
+       TRAVERSE POINTER
+  ══════════════════════════════════════════ -->
+  <g id="ptr-group">
+    <line x1="100" y1="155" x2="100" y2="146" stroke="#f59e0b" stroke-width="2" marker-end="url(#arr-ptr)"/>
+    <rect x="72" y="158" width="56" height="20" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5" rx="4"/>
+    <text x="100" y="172" text-anchor="middle" fill="#92400e" font-size="10" font-weight="700">curr</text>
+  </g>
+
+  <!-- ══════════════════════════════════════════
+       INSERT NODE E  (between B and C, appears above)
+  ══════════════════════════════════════════ -->
+  <g id="insert-node">
+    <!-- Node E box at y=40 (above the main row) -->
+    <rect x="280" y="40" width="50" height="40" fill="#d1fae5" stroke="#10b981" stroke-width="2" rx="6"/>
+    <rect x="330" y="40" width="30" height="40" fill="#a7f3d0" stroke="#10b981" stroke-width="1.5" rx="0"/>
+    <text x="305" y="65" text-anchor="middle" fill="#065f46" font-size="14" font-weight="700">E</text>
+    <text x="345" y="58" text-anchor="middle" fill="#065f46" font-size="8">next</text>
+    <rect x="268" y="30" width="72" height="16" fill="#ecfdf5" stroke="#10b981" stroke-width="1" rx="3"/>
+    <text x="304" y="42" text-anchor="middle" fill="#065f46" font-size="9" font-weight="700">INSERT</text>
+  </g>
+
+  <!-- Arrow B→E (curved up) -->
+  <path id="arrow-be" d="M 265 108 Q 265 60 278 60" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arr-green)"/>
+
+  <!-- Arrow E→C (down from E to C) -->
+  <path id="arrow-ec" d="M 360 80 Q 360 100 358 100" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arr-green)"/>
+
+  <!-- Arrow E→D (appears after C deleted) -->
+  <path id="arrow-ed" d="M 360 80 Q 470 60 490 100" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arr-green)"/>
+
+  <!-- ══════════════════════════════════════════
+       STEP LABELS (bottom bar)
+  ══════════════════════════════════════════ -->
+  <rect x="40" y="262" width="680" height="28" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1" rx="6"/>
+
+  <text id="lbl-traverse" x="380" y="280" text-anchor="middle" fill="#4f46e5" font-size="11" font-weight="600">
+    Traversal: follow next pointers from HEAD until null
+  </text>
+  <text id="lbl-insert" x="380" y="280" text-anchor="middle" fill="#065f46" font-size="11" font-weight="600">
+    Insert E after B: B.next = E, E.next = C  (O(1) pointer rewire)
+  </text>
+  <text id="lbl-delete" x="380" y="280" text-anchor="middle" fill="#ef4444" font-size="11" font-weight="600">
+    Delete C: E.next = D  (unlink C, O(1) once predecessor found)
+  </text>
+
+  <!-- ══════════════════════════════════════════
+       LEGEND
+  ══════════════════════════════════════════ -->
+  <g transform="translate(50,240)">
+    <rect x="0" y="-10" width="14" height="14" fill="#f1f5f9" stroke="#6366f1" stroke-width="1.5" rx="2"/>
+    <text x="18" y="2" fill="#475569" font-size="9">Data node</text>
+    <rect x="100" y="-10" width="14" height="14" fill="#d1fae5" stroke="#10b981" stroke-width="1.5" rx="2"/>
+    <text x="118" y="2" fill="#475569" font-size="9">Inserted node</text>
+    <rect x="230" y="-10" width="14" height="14" fill="#e0e7ff" stroke="#6366f1" stroke-width="1.5" rx="2"/>
+    <text x="248" y="2" fill="#475569" font-size="9">next pointer cell</text>
+    <rect x="380" y="-10" width="14" height="14" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5" rx="2"/>
+    <text x="398" y="2" fill="#475569" font-size="9">curr pointer (traverse)</text>
   </g>
 </svg>

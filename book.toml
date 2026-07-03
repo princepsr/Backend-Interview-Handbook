@@ -32,16 +32,12 @@ boost-paragraph = 1
 expand = true
 heading-split-level = 3
 
-[output.pdf]
-enable = true
-output-filename = "Java_Backend_Interview_Handbook.pdf"
-
-# Structural Print Engine Variables
-print-background = true          # CRITICAL: Forces your callout colors and code borders to render
-prefer-css-page-size = true      # CRITICAL: Forces the builder to honor your @page CSS rules
-landscape = false                
-display-header-footer = false     # Disable default headers so they don't mess up your custom padding
-
-# === TARGET MULTIPLE INDEPENDENT PAGE RANGES ===
-# page-ranges = "1-470"
-# ignore-invalid-page-ranges = true 
+# [output.pdf] disabled — headless Chrome times out on large books
+# To re-enable: uncomment the block below
+# [output.pdf]
+# enable = true
+# output-filename = "Java_Backend_Interview_Handbook.pdf"
+# print-background = true
+# prefer-css-page-size = true
+# landscape = false
+# display-header-footer = false

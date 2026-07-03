@@ -23,6 +23,7 @@ $root = $PSScriptRoot
 $volumes = @(
     @{
         Num      = 1
+        VolDir   = 'Volume1_CoreJava'
         Title    = 'Volume 1: Core Java'
         Desc     = 'Core Java fundamentals for SDE2 interviews. OOP, Collections, Java 8+, JVM Internals, Multithreading and Concurrency. 6 chapters, 100+ Q&As.'
         PDF      = 'Volume1_CoreJava.pdf'
@@ -38,6 +39,7 @@ $volumes = @(
     }
     @{
         Num      = 2
+        VolDir   = 'Volume2_Spring'
         Title    = 'Volume 2: Spring Ecosystem'
         Desc     = 'Spring Core, Spring Boot, Spring Data JPA and Hibernate for SDE2 interviews. 2 deep-dive chapters.'
         PDF      = 'Volume2_SpringEcosystem.pdf'
@@ -49,6 +51,7 @@ $volumes = @(
     }
     @{
         Num      = 3
+        VolDir   = 'Volume3_BackendSystems'
         Title    = 'Volume 3: Backend Systems'
         Desc     = 'REST APIs, Microservices, Kafka, Redis and Security for SDE2 interviews. 5 chapters.'
         PDF      = 'Volume3_BackendSystems.pdf'
@@ -63,6 +66,7 @@ $volumes = @(
     }
     @{
         Num      = 4
+        VolDir   = 'Volume4_Databases'
         Title    = 'Volume 4: Databases and Performance'
         Desc     = 'SQL, Indexing, ACID, Distributed Databases and Advanced DB topics for SDE2 interviews. 5 chapters.'
         PDF      = 'Volume4_Databases.pdf'
@@ -77,6 +81,7 @@ $volumes = @(
     }
     @{
         Num      = 5
+        VolDir   = 'Volume5_SystemDesign_LLD'
         Title    = 'Volume 5: System Design and LLD'
         Desc     = 'Design Patterns, SOLID, LLD Case Studies and System Design HLD for SDE2 interviews. 4 chapters.'
         PDF      = 'Volume5_SystemDesign_LLD.pdf'
@@ -90,6 +95,7 @@ $volumes = @(
     }
     @{
         Num      = 6
+        VolDir   = 'Volume6_Revision_Pack'
         Title    = 'Volume 6: Revision Pack'
         Desc     = 'Rapid revision across all 5 volumes + 100 mock Q&As + interview-day checklist. Use in the final week before your interview.'
         PDF      = 'Volume6_RevisionPack.pdf'
@@ -107,12 +113,6 @@ $volumes = @(
 # ---- Shared files copied into every per-volume build -------------------------
 
 $sharedFiles = @(
-    'INDEX.md'
-    'STUDY_GUIDE.md'
-    'COMPANY_GUIDE.md'
-    'APPENDIX_Architecture_Diagrams.md'
-    'APPENDIX_Tables.md'
-    'APPENDIX_CodeSnippets.md'
     'custom.css'
     'custom.js'
 )
@@ -164,6 +164,19 @@ function Build-Volume($vol) {
         if (Test-Path $src) { Copy-Item $src (Join-Path $tmpDir $f) }
     }
 
+    # 3b. Copy this volume's dedicated study guide and company guide (replaces global ones)
+    $volStudySrc   = Join-Path $root "$($vol.VolDir)\STUDY_GUIDE.md"
+    $volCompanySrc = Join-Path $root "$($vol.VolDir)\COMPANY_GUIDE.md"
+    if (Test-Path $volStudySrc)   { Copy-Item $volStudySrc   (Join-Path $tmpDir 'STUDY_GUIDE.md') }
+    if (Test-Path $volCompanySrc) { Copy-Item $volCompanySrc (Join-Path $tmpDir 'COMPANY_GUIDE.md') }
+
+    # 3c. Copy shared images directory
+    $imagesDir = Join-Path $root 'images'
+    if (Test-Path $imagesDir) {
+        $destImages = Join-Path $tmpDir 'images'
+        Copy-Item -Recurse -Force $imagesDir $destImages
+    }
+
     # 4. Copy this volume's cover and intro pages
     $coverSrc = Join-Path $root "books\vol$n\cover.md"
     if (Test-Path $coverSrc) { Copy-Item $coverSrc (Join-Path $tmpDir 'cover.md') }
@@ -182,11 +195,10 @@ function Build-Volume($vol) {
     $lines.Add('')
     $lines.Add('---')
     $lines.Add('')
-    $lines.Add('# Navigation and Study Guides')
+    $lines.Add('# Study Guides')
     $lines.Add('')
-    $lines.Add('- [Master Index (A-Z)](INDEX.md)')
-    $lines.Add('- [Study Plans](STUDY_GUIDE.md)')
-    $lines.Add('- [Company-Specific Guide](COMPANY_GUIDE.md)')
+    $lines.Add('- [Study Plan](STUDY_GUIDE.md)')
+    $lines.Add('- [Company Guide](COMPANY_GUIDE.md)')
     $lines.Add('')
     $lines.Add('---')
     $lines.Add('')
@@ -206,13 +218,6 @@ function Build-Volume($vol) {
         $lines.Add("- [$($vol.Revision.Label)]($mdPath)")
     }
     $lines.Add('')
-    $lines.Add('---')
-    $lines.Add('')
-    $lines.Add('# Appendices')
-    $lines.Add('')
-    $lines.Add('- [Appendix A - Architecture Diagrams](APPENDIX_Architecture_Diagrams.md)')
-    $lines.Add('- [Appendix B - Master Reference Tables](APPENDIX_Tables.md)')
-    $lines.Add('- [Appendix C - Must-Know Code Snippets](APPENDIX_CodeSnippets.md)')
     [System.IO.File]::WriteAllLines((Join-Path $tmpDir 'SUMMARY.md'), $lines)
 
     # 6. Write book.toml
@@ -251,13 +256,15 @@ function Build-Volume($vol) {
     $tomlLines.Add('expand = true')
     $tomlLines.Add('heading-split-level = 3')
     $tomlLines.Add('')
-    $tomlLines.Add('[output.pdf]')
-    $tomlLines.Add('enable = true')
-    $tomlLines.Add('output-filename = "' + $vol.PDF + '"')
-    $tomlLines.Add('print-background = true')
-    $tomlLines.Add('prefer-css-page-size = true')
-    $tomlLines.Add('landscape = false')
-    $tomlLines.Add('display-header-footer = false')
+    # [output.pdf] disabled — headless Chrome times out on large books
+    # To re-enable: uncomment the lines below and ensure Chrome is on PATH
+    # $tomlLines.Add('[output.pdf]')
+    # $tomlLines.Add('enable = true')
+    # $tomlLines.Add('output-filename = "' + $vol.PDF + '"')
+    # $tomlLines.Add('print-background = true')
+    # $tomlLines.Add('prefer-css-page-size = true')
+    # $tomlLines.Add('landscape = false')
+    # $tomlLines.Add('display-header-footer = false')
     [System.IO.File]::WriteAllLines((Join-Path $tmpDir 'book.toml'), $tomlLines)
 
     # 7. Build
