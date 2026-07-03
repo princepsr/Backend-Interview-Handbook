@@ -103,7 +103,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-586974fd.js";
+            window.path_to_searchindex_js = "searchindex-8f01b192.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-e254c042.js"></script>
@@ -7313,8 +7313,8 @@ list.clear();  // capacity still 2000
   </defs>
   <rect width="760" height="300" fill="#f8fafc" rx="10" />
   <text x="380" y="28" text-anchor="middle" fill="#1e293b" font-size="14" font-weight="700">Singly Linked List — Traverse, Insert, Delete</text>
-<p><text id="head-label" x="100" y="82" text-anchor="middle" fill="#6366f1" font-size="11" font-weight="700">HEAD</text>
-<line x1="100" y1="86" x2="100" y2="100" stroke="#6366f1" stroke-width="1.5" marker-end="url(#arr)" /></p>
+  <text id="head-label" x="100" y="82" text-anchor="middle" fill="#6366f1" font-size="11" font-weight="700">HEAD</text>
+  <line x1="100" y1="86" x2="100" y2="100" stroke="#6366f1" stroke-width="1.5" marker-end="url(#arr)" />
   <!-- Node A -->
   <rect x="60" y="100" width="50" height="40" fill="#f1f5f9" stroke="#6366f1" stroke-width="2" rx="6" />
   <rect x="110" y="100" width="30" height="40" fill="#e0e7ff" stroke="#6366f1" stroke-width="1.5" />
@@ -7952,294 +7952,272 @@ System.out.println(set.size()); // 1, not 2
       .arrow { stroke-width: 1.8; fill: none; marker-end: url(#arrowhead); }
       .title-text { fill: #94a3b8; font-size: 11px; font-weight: 500; }
       .step-label { fill: #64748b; font-size: 9px; text-anchor: middle; }
-<pre><code>  /* ── Arrow markers ── */
-
-  /* ── PHASE TIMING (total loop = 6s) ──
-     Phase 1: 0-0.8s  — idle/reset
-     Phase 2: 0.8-2.0s — put "cat" → bucket 3
-     Phase 3: 2.0-3.4s — put "dog" → bucket 3 (collision)
-     Phase 4: 3.4-4.6s — put "fox" → bucket 6
-     Phase 5: 4.6-5.4s — treeify flash
-     Phase 6: 5.4-6.0s — hold/fade
-  */
-
-  /* ══════════════════════════════════
-     KEY "cat" — appears at t=0.8s
-  ══════════════════════════════════ */
-  #key-cat {
-    opacity: 0;
-    animation: showCat 6s linear infinite;
-  }
-  @keyframes showCat {
-    0%    { opacity: 0; }
-    13.3% { opacity: 0; }   /* 0.8s */
-    16.7% { opacity: 1; }   /* 1.0s */
-    66.7% { opacity: 1; }   /* 4.0s */
-    73.3% { opacity: 0; }   /* 4.4s */
-    100%  { opacity: 0; }
-  }
-
-  /* Arrow: key-cat → hash box */
-  #arrow-cat-hash {
-    opacity: 0;
-    animation: arrowCatHash 6s linear infinite;
-  }
-  @keyframes arrowCatHash {
-    0%    { opacity: 0; }
-    16.7% { opacity: 0; }
-    20.0% { opacity: 1; }
-    26.7% { opacity: 0; }
-    100%  { opacity: 0; }
-  }
-
-  /* Hash box pulse for cat */
-  #hash-box-cat {
-    opacity: 0;
-    animation: hashCat 6s linear infinite;
-  }
-  @keyframes hashCat {
-    0%    { opacity: 0; }
-    18.3% { opacity: 0; }
-    21.7% { opacity: 1; }
-    28.3% { opacity: 0; }
-    100%  { opacity: 0; }
-  }
-
-  /* Arrow: hash → bucket 3 (cat) */
-  #arrow-hash-b3-cat {
-    opacity: 0;
-    animation: arrowHashB3Cat 6s linear infinite;
-  }
-  @keyframes arrowHashB3Cat {
-    0%    { opacity: 0; }
-    23.3% { opacity: 0; }
-    26.7% { opacity: 1; }
-    33.3% { opacity: 0; }
-    100%  { opacity: 0; }
-  }
-
-  /* Node "cat" in bucket 3 */
-  #node-cat {
-    opacity: 0;
-    transform: translateY(8px);
-    animation: nodeCat 6s linear infinite;
-  }
-  @keyframes nodeCat {
-    0%    { opacity: 0; transform: translateY(8px); }
-    30.0% { opacity: 0; transform: translateY(8px); }
-    36.7% { opacity: 1; transform: translateY(0);   }
-    73.3% { opacity: 1; transform: translateY(0);   }
-    78.3% { opacity: 0; transform: translateY(0);   }
-    100%  { opacity: 0; transform: translateY(0);   }
-  }
-
-  /* ══════════════════════════════════
-     KEY "dog" — appears at t=2.0s
-  ══════════════════════════════════ */
-  #key-dog {
-    opacity: 0;
-    animation: showDog 6s linear infinite;
-  }
-  @keyframes showDog {
-    0%    { opacity: 0; }
-    33.3% { opacity: 0; }
-    36.7% { opacity: 1; }
-    66.7% { opacity: 1; }
-    73.3% { opacity: 0; }
-    100%  { opacity: 0; }
-  }
-
-  #arrow-dog-hash {
-    opacity: 0;
-    animation: arrowDogHash 6s linear infinite;
-  }
-  @keyframes arrowDogHash {
-    0%    { opacity: 0; }
-    36.7% { opacity: 0; }
-    40.0% { opacity: 1; }
-    46.7% { opacity: 0; }
-    100%  { opacity: 0; }
-  }
-
-  #hash-box-dog {
-    opacity: 0;
-    animation: hashDog 6s linear infinite;
-  }
-  @keyframes hashDog {
-    0%    { opacity: 0; }
-    38.3% { opacity: 0; }
-    41.7% { opacity: 1; }
-    48.3% { opacity: 0; }
-    100%  { opacity: 0; }
-  }
-
-  #arrow-hash-b3-dog {
-    opacity: 0;
-    animation: arrowHashB3Dog 6s linear infinite;
-  }
-  @keyframes arrowHashB3Dog {
-    0%    { opacity: 0; }
-    43.3% { opacity: 0; }
-    46.7% { opacity: 1; }
-    53.3% { opacity: 0; }
-    100%  { opacity: 0; }
-  }
-
-  /* Collision label */
-  #collision-label {
-    opacity: 0;
-    animation: collisionFlash 6s linear infinite;
-  }
-  @keyframes collisionFlash {
-    0%    { opacity: 0; }
-    46.7% { opacity: 0; }
-    50.0% { opacity: 1; }
-    58.3% { opacity: 1; }
-    63.3% { opacity: 0; }
-    100%  { opacity: 0; }
-  }
-
-  /* Node "dog" chained after "cat" */
-  #node-dog {
-    opacity: 0;
-    transform: translateY(8px);
-    animation: nodeDog 6s linear infinite;
-  }
-  @keyframes nodeDog {
-    0%    { opacity: 0; transform: translateY(8px); }
-    50.0% { opacity: 0; transform: translateY(8px); }
-    56.7% { opacity: 1; transform: translateY(0);   }
-    73.3% { opacity: 1; transform: translateY(0);   }
-    78.3% { opacity: 0; transform: translateY(0);   }
-    100%  { opacity: 0; transform: translateY(0);   }
-  }
-
-  /* Link line between cat→dog nodes */
-  #link-cat-dog {
-    opacity: 0;
-    animation: linkCatDog 6s linear infinite;
-  }
-  @keyframes linkCatDog {
-    0%    { opacity: 0; }
-    53.3% { opacity: 0; }
-    58.3% { opacity: 1; }
-    73.3% { opacity: 1; }
-    78.3% { opacity: 0; }
-    100%  { opacity: 0; }
-  }
-
-  /* ══════════════════════════════════
-     KEY "fox" — appears at t=3.4s
-  ══════════════════════════════════ */
-  #key-fox {
-    opacity: 0;
-    animation: showFox 6s linear infinite;
-  }
-  @keyframes showFox {
-    0%    { opacity: 0; }
-    56.7% { opacity: 0; }
-    60.0% { opacity: 1; }
-    76.7% { opacity: 1; }
-    81.7% { opacity: 0; }
-    100%  { opacity: 0; }
-  }
-
-  #arrow-fox-hash {
-    opacity: 0;
-    animation: arrowFoxHash 6s linear infinite;
-  }
-  @keyframes arrowFoxHash {
-    0%    { opacity: 0; }
-    60.0% { opacity: 0; }
-    63.3% { opacity: 1; }
-    68.3% { opacity: 0; }
-    100%  { opacity: 0; }
-  }
-
-  #hash-box-fox {
-    opacity: 0;
-    animation: hashFox 6s linear infinite;
-  }
-  @keyframes hashFox {
-    0%    { opacity: 0; }
-    62.0% { opacity: 0; }
-    65.3% { opacity: 1; }
-    70.3% { opacity: 0; }
-    100%  { opacity: 0; }
-  }
-
-  #arrow-hash-b6-fox {
-    opacity: 0;
-    animation: arrowHashB6Fox 6s linear infinite;
-  }
-  @keyframes arrowHashB6Fox {
-    0%    { opacity: 0; }
-    65.3% { opacity: 0; }
-    68.7% { opacity: 1; }
-    73.7% { opacity: 0; }
-    100%  { opacity: 0; }
-  }
-
-  #node-fox {
-    opacity: 0;
-    transform: translateY(8px);
-    animation: nodeFox 6s linear infinite;
-  }
-  @keyframes nodeFox {
-    0%    { opacity: 0; transform: translateY(8px); }
-    70.0% { opacity: 0; transform: translateY(8px); }
-    75.0% { opacity: 1; transform: translateY(0);   }
-    88.3% { opacity: 1; transform: translateY(0);   }
-    93.3% { opacity: 0; transform: translateY(0);   }
-    100%  { opacity: 0; transform: translateY(0);   }
-  }
-
-  /* ══════════════════════════════════
-     TREEIFY FLASH at t=4.6s
-  ══════════════════════════════════ */
-  #treeify-panel {
-    opacity: 0;
-    animation: treeifyFlash 6s linear infinite;
-  }
-  @keyframes treeifyFlash {
-    0%    { opacity: 0; }
-    76.7% { opacity: 0; }
-    80.0% { opacity: 1; }
-    90.0% { opacity: 1; }
-    95.0% { opacity: 0; }
-    100%  { opacity: 0; }
-  }
-
-  /* Bucket highlight on treeify */
-  #bucket3-highlight {
-    opacity: 0;
-    animation: b3Highlight 6s linear infinite;
-  }
-  @keyframes b3Highlight {
-    0%    { opacity: 0; }
-    76.7% { opacity: 0; }
-    80.0% { opacity: 0.6; }
-    90.0% { opacity: 0.6; }
-    95.0% { opacity: 0; }
-    100%  { opacity: 0; }
-  }
-&lt;/style&gt;
-
-&lt;marker id="arrowhead" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"&gt;
-  &lt;polygon points="0 0, 7 3.5, 0 7" fill="#6366f1" opacity="0.85"/&gt;
-&lt;/marker&gt;
-&lt;marker id="arrowhead-green" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"&gt;
-  &lt;polygon points="0 0, 7 3.5, 0 7" fill="#10b981" opacity="0.85"/&gt;
-&lt;/marker&gt;
-&lt;marker id="arrowhead-amber" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"&gt;
-  &lt;polygon points="0 0, 7 3.5, 0 7" fill="#f59b0b" opacity="0.9"/&gt;
-&lt;/marker&gt;
-</code></pre>
-  
+      /* ── Arrow markers ── */
+      /* ── PHASE TIMING (total loop = 6s) ──
+         Phase 1: 0-0.8s  — idle/reset
+         Phase 2: 0.8-2.0s — put "cat" → bucket 3
+         Phase 3: 2.0-3.4s — put "dog" → bucket 3 (collision)
+         Phase 4: 3.4-4.6s — put "fox" → bucket 6
+         Phase 5: 4.6-5.4s — treeify flash
+         Phase 6: 5.4-6.0s — hold/fade
+      */
+      /* ══════════════════════════════════
+         KEY "cat" — appears at t=0.8s
+      ══════════════════════════════════ */
+      #key-cat {
+        opacity: 0;
+        animation: showCat 6s linear infinite;
+      }
+      @keyframes showCat {
+        0%    { opacity: 0; }
+        13.3% { opacity: 0; }   /* 0.8s */
+        16.7% { opacity: 1; }   /* 1.0s */
+        66.7% { opacity: 1; }   /* 4.0s */
+        73.3% { opacity: 0; }   /* 4.4s */
+        100%  { opacity: 0; }
+      }
+      /* Arrow: key-cat → hash box */
+      #arrow-cat-hash {
+        opacity: 0;
+        animation: arrowCatHash 6s linear infinite;
+      }
+      @keyframes arrowCatHash {
+        0%    { opacity: 0; }
+        16.7% { opacity: 0; }
+        20.0% { opacity: 1; }
+        26.7% { opacity: 0; }
+        100%  { opacity: 0; }
+      }
+      /* Hash box pulse for cat */
+      #hash-box-cat {
+        opacity: 0;
+        animation: hashCat 6s linear infinite;
+      }
+      @keyframes hashCat {
+        0%    { opacity: 0; }
+        18.3% { opacity: 0; }
+        21.7% { opacity: 1; }
+        28.3% { opacity: 0; }
+        100%  { opacity: 0; }
+      }
+      /* Arrow: hash → bucket 3 (cat) */
+      #arrow-hash-b3-cat {
+        opacity: 0;
+        animation: arrowHashB3Cat 6s linear infinite;
+      }
+      @keyframes arrowHashB3Cat {
+        0%    { opacity: 0; }
+        23.3% { opacity: 0; }
+        26.7% { opacity: 1; }
+        33.3% { opacity: 0; }
+        100%  { opacity: 0; }
+      }
+      /* Node "cat" in bucket 3 */
+      #node-cat {
+        opacity: 0;
+        transform: translateY(8px);
+        animation: nodeCat 6s linear infinite;
+      }
+      @keyframes nodeCat {
+        0%    { opacity: 0; transform: translateY(8px); }
+        30.0% { opacity: 0; transform: translateY(8px); }
+        36.7% { opacity: 1; transform: translateY(0);   }
+        73.3% { opacity: 1; transform: translateY(0);   }
+        78.3% { opacity: 0; transform: translateY(0);   }
+        100%  { opacity: 0; transform: translateY(0);   }
+      }
+      /* ══════════════════════════════════
+         KEY "dog" — appears at t=2.0s
+      ══════════════════════════════════ */
+      #key-dog {
+        opacity: 0;
+        animation: showDog 6s linear infinite;
+      }
+      @keyframes showDog {
+        0%    { opacity: 0; }
+        33.3% { opacity: 0; }
+        36.7% { opacity: 1; }
+        66.7% { opacity: 1; }
+        73.3% { opacity: 0; }
+        100%  { opacity: 0; }
+      }
+      #arrow-dog-hash {
+        opacity: 0;
+        animation: arrowDogHash 6s linear infinite;
+      }
+      @keyframes arrowDogHash {
+        0%    { opacity: 0; }
+        36.7% { opacity: 0; }
+        40.0% { opacity: 1; }
+        46.7% { opacity: 0; }
+        100%  { opacity: 0; }
+      }
+      #hash-box-dog {
+        opacity: 0;
+        animation: hashDog 6s linear infinite;
+      }
+      @keyframes hashDog {
+        0%    { opacity: 0; }
+        38.3% { opacity: 0; }
+        41.7% { opacity: 1; }
+        48.3% { opacity: 0; }
+        100%  { opacity: 0; }
+      }
+      #arrow-hash-b3-dog {
+        opacity: 0;
+        animation: arrowHashB3Dog 6s linear infinite;
+      }
+      @keyframes arrowHashB3Dog {
+        0%    { opacity: 0; }
+        43.3% { opacity: 0; }
+        46.7% { opacity: 1; }
+        53.3% { opacity: 0; }
+        100%  { opacity: 0; }
+      }
+      /* Collision label */
+      #collision-label {
+        opacity: 0;
+        animation: collisionFlash 6s linear infinite;
+      }
+      @keyframes collisionFlash {
+        0%    { opacity: 0; }
+        46.7% { opacity: 0; }
+        50.0% { opacity: 1; }
+        58.3% { opacity: 1; }
+        63.3% { opacity: 0; }
+        100%  { opacity: 0; }
+      }
+      /* Node "dog" chained after "cat" */
+      #node-dog {
+        opacity: 0;
+        transform: translateY(8px);
+        animation: nodeDog 6s linear infinite;
+      }
+      @keyframes nodeDog {
+        0%    { opacity: 0; transform: translateY(8px); }
+        50.0% { opacity: 0; transform: translateY(8px); }
+        56.7% { opacity: 1; transform: translateY(0);   }
+        73.3% { opacity: 1; transform: translateY(0);   }
+        78.3% { opacity: 0; transform: translateY(0);   }
+        100%  { opacity: 0; transform: translateY(0);   }
+      }
+      /* Link line between cat→dog nodes */
+      #link-cat-dog {
+        opacity: 0;
+        animation: linkCatDog 6s linear infinite;
+      }
+      @keyframes linkCatDog {
+        0%    { opacity: 0; }
+        53.3% { opacity: 0; }
+        58.3% { opacity: 1; }
+        73.3% { opacity: 1; }
+        78.3% { opacity: 0; }
+        100%  { opacity: 0; }
+      }
+      /* ══════════════════════════════════
+         KEY "fox" — appears at t=3.4s
+      ══════════════════════════════════ */
+      #key-fox {
+        opacity: 0;
+        animation: showFox 6s linear infinite;
+      }
+      @keyframes showFox {
+        0%    { opacity: 0; }
+        56.7% { opacity: 0; }
+        60.0% { opacity: 1; }
+        76.7% { opacity: 1; }
+        81.7% { opacity: 0; }
+        100%  { opacity: 0; }
+      }
+      #arrow-fox-hash {
+        opacity: 0;
+        animation: arrowFoxHash 6s linear infinite;
+      }
+      @keyframes arrowFoxHash {
+        0%    { opacity: 0; }
+        60.0% { opacity: 0; }
+        63.3% { opacity: 1; }
+        68.3% { opacity: 0; }
+        100%  { opacity: 0; }
+      }
+      #hash-box-fox {
+        opacity: 0;
+        animation: hashFox 6s linear infinite;
+      }
+      @keyframes hashFox {
+        0%    { opacity: 0; }
+        62.0% { opacity: 0; }
+        65.3% { opacity: 1; }
+        70.3% { opacity: 0; }
+        100%  { opacity: 0; }
+      }
+      #arrow-hash-b6-fox {
+        opacity: 0;
+        animation: arrowHashB6Fox 6s linear infinite;
+      }
+      @keyframes arrowHashB6Fox {
+        0%    { opacity: 0; }
+        65.3% { opacity: 0; }
+        68.7% { opacity: 1; }
+        73.7% { opacity: 0; }
+        100%  { opacity: 0; }
+      }
+      #node-fox {
+        opacity: 0;
+        transform: translateY(8px);
+        animation: nodeFox 6s linear infinite;
+      }
+      @keyframes nodeFox {
+        0%    { opacity: 0; transform: translateY(8px); }
+        70.0% { opacity: 0; transform: translateY(8px); }
+        75.0% { opacity: 1; transform: translateY(0);   }
+        88.3% { opacity: 1; transform: translateY(0);   }
+        93.3% { opacity: 0; transform: translateY(0);   }
+        100%  { opacity: 0; transform: translateY(0);   }
+      }
+      /* ══════════════════════════════════
+         TREEIFY FLASH at t=4.6s
+      ══════════════════════════════════ */
+      #treeify-panel {
+        opacity: 0;
+        animation: treeifyFlash 6s linear infinite;
+      }
+      @keyframes treeifyFlash {
+        0%    { opacity: 0; }
+        76.7% { opacity: 0; }
+        80.0% { opacity: 1; }
+        90.0% { opacity: 1; }
+        95.0% { opacity: 0; }
+        100%  { opacity: 0; }
+      }
+      /* Bucket highlight on treeify */
+      #bucket3-highlight {
+        opacity: 0;
+        animation: b3Highlight 6s linear infinite;
+      }
+      @keyframes b3Highlight {
+        0%    { opacity: 0; }
+        76.7% { opacity: 0; }
+        80.0% { opacity: 0.6; }
+        90.0% { opacity: 0.6; }
+        95.0% { opacity: 0; }
+        100%  { opacity: 0; }
+      }
+    </style>
+    <marker id="arrowhead" markerwidth="7" markerheight="7" refx="5" refy="3.5" orient="auto">
+      <polygon points="0 0, 7 3.5, 0 7" fill="#6366f1" opacity="0.85" />
+    </marker>
+    <marker id="arrowhead-green" markerwidth="7" markerheight="7" refx="5" refy="3.5" orient="auto">
+      <polygon points="0 0, 7 3.5, 0 7" fill="#10b981" opacity="0.85" />
+    </marker>
+    <marker id="arrowhead-amber" markerwidth="7" markerheight="7" refx="5" refy="3.5" orient="auto">
+      <polygon points="0 0, 7 3.5, 0 7" fill="#f59b0b" opacity="0.9" />
+    </marker>
+  </defs>
   <!-- ── Background ── -->
   <rect width="760" height="340" fill="#f8fafc" rx="10" />
   <!-- ── Title ── -->
-<p><text x="380" y="22" text-anchor="middle" fill="#1e293b" font-size="13" font-weight="700" font-family="system-ui">HashMap Internals — put() Lifecycle</text></p>
+  <text x="380" y="22" text-anchor="middle" fill="#1e293b" font-size="13" font-weight="700" font-family="system-ui">HashMap Internals — put() Lifecycle</text>
   <!-- ════════════════════════════════════════
        BUCKET ARRAY  (8 buckets, y=40..200)
   ════════════════════════════════════════ -->
@@ -8277,7 +8255,7 @@ System.out.println(set.size()); // 1, not 2
   <text x="636" y="66" class="bucket-index">7</text>
   <text x="636" y="95" class="bucket-label">null</text>
   <!-- Array label -->
-<p><text x="40" y="44" fill="#64748b" font-size="9" font-family="system-ui">table[ ]  (capacity = 8)</text></p>
+  <text x="40" y="44" fill="#64748b" font-size="9" font-family="system-ui">table[ ]  (capacity = 8)</text>
   <!-- ════════════════════════════════════════
        LINKED LIST NODES below bucket 3
   ════════════════════════════════════════ -->
@@ -8410,8 +8388,8 @@ System.out.println(set.size()); // 1, not 2
   <rect x="540" y="305" width="12" height="12" fill="#d1fae5" stroke="#10b981" stroke-width="1.5" rx="2" />
   <text x="557" y="315" fill="#64748b" font-size="9" font-family="system-ui">Successful insert</text>
   <!-- Step annotation strip -->
-<p><text x="380" y="285" text-anchor="middle" fill="#1e293b" font-size="8" font-family="system-ui">Java 8+ HashMap — default load factor 0.75, default capacity 16 (shown here as 8 for clarity)</text></p>
-
+  <text x="380" y="285" text-anchor="middle" fill="#1e293b" font-size="8" font-family="system-ui">Java 8+ HashMap — default load factor 0.75, default capacity 16 (shown here as 8 for clarity)</text>
+</svg>
 <hr>
 <h3 id="the-idea-6-2"><a class="header" href="#the-idea-6-2">The Idea</a></h3>
 <p>Picture a city with 16 numbered post-office boxes (the default). When you send a letter (store a key-value pair), a fast sorting algorithm looks at the recipient’s address (the key’s hash code), mixes the upper and lower halves of the address together to spread things evenly, then assigns the letter to one specific box (bucket). Most boxes hold just one letter. Occasionally two letters end up in the same box (collision) — they form a chain. If a box gets so crowded that more than 8 letters pile up, the chain converts to a sorted tree so searching it stays fast even in the worst case.</p>
@@ -10432,7 +10410,7 @@ Need a Queue?
 <p><strong>Quick Revision (one line):</strong> Know the three axes — ordering, thread safety, and O-complexity — for each collection; default to <code>HashMap/ArrayList/ArrayDeque</code> for single-threaded use and <code>ConcurrentHashMap/CopyOnWriteArrayList/BlockingQueue</code> for concurrent use; <code>LinkedHashMap</code> with access-order = LRU cache in 10 lines.</p>
 <hr>
 <p><em>End of Chapter 3: Collections</em></p>
-</style></defs></svg><div style="break-before: page; page-break-before: always;"></div>
+<div style="break-before: page; page-break-before: always;"></div>
 <h1 id="volume-1-core-java-4"><a class="header" href="#volume-1-core-java-4">Volume 1: Core Java</a></h1>
 <h1 id="chapter-4-java-8-features"><a class="header" href="#chapter-4-java-8-features">Chapter 4: Java 8+ Features</a></h1>
 <hr>
@@ -12726,38 +12704,35 @@ SDE2/Senior: skim “The Idea”, focus on “How It Works” and “Interview L
 <p><strong>Difficulty:</strong> Easy–Medium | <strong>Frequency:</strong> Very High | <strong>Companies:</strong> Amazon, Goldman Sachs, Google, Razorpay, Flipkart, Adobe</p>
 <svg viewbox="0 0 760 360" xmlns="http://www.w3.org/2000/svg" font-family="&#39;Segoe UI&#39;, Arial, sans-serif" style="width:100%; max-width:760px; display:block; margin:16px 0;">
   <defs>
-<pre><code>&lt;!-- Arrow marker --&gt;
-&lt;marker id="arrow-dim" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"&gt;
-  &lt;polygon points="0 0, 8 3, 0 6" fill="#1e293b"/&gt;
-&lt;/marker&gt;
-&lt;marker id="arrow-active" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"&gt;
-  &lt;polygon points="0 0, 8 3, 0 6" fill="#38bdf8"/&gt;
-&lt;/marker&gt;
-
-&lt;!-- Animation timing:
-     Total loop = 8s
-     NEW active:         0-1s
-     NEW→RUNNABLE:       1-1.5s
-     RUNNABLE active:    1.5-2.5s
-     RUNNABLE→BLOCKED:   2.5-3s
-     BLOCKED active:     3-3.8s
-     BLOCKED→RUNNABLE:   3.8-4.3s
-     RUNNABLE active:    4.3-5s
-     RUNNABLE→WAITING:   5-5.5s
-     WAITING active:     5.5-6.2s
-     WAITING→RUNNABLE:   6.2-6.7s
-     RUNNABLE active:    6.7-7.2s
-     RUNNABLE→TERMINATED:7.2-7.6s
-     TERMINATED active:  7.6-8s
---&gt;
-
-&lt;!-- Clip paths not needed; using animate elements --&gt;
-</code></pre>
+    <!-- Arrow marker -->
+    <marker id="arrow-dim" markerwidth="8" markerheight="6" refx="8" refy="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#1e293b" />
+    </marker>
+    <marker id="arrow-active" markerwidth="8" markerheight="6" refx="8" refy="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#38bdf8" />
+    </marker>
+    <!-- Animation timing:
+         Total loop = 8s
+         NEW active:         0-1s
+         NEW→RUNNABLE:       1-1.5s
+         RUNNABLE active:    1.5-2.5s
+         RUNNABLE→BLOCKED:   2.5-3s
+         BLOCKED active:     3-3.8s
+         BLOCKED→RUNNABLE:   3.8-4.3s
+         RUNNABLE active:    4.3-5s
+         RUNNABLE→WAITING:   5-5.5s
+         WAITING active:     5.5-6.2s
+         WAITING→RUNNABLE:   6.2-6.7s
+         RUNNABLE active:    6.7-7.2s
+         RUNNABLE→TERMINATED:7.2-7.6s
+         TERMINATED active:  7.6-8s
+    -->
+    <!-- Clip paths not needed; using animate elements -->
   </defs>
   <!-- Background -->
   <rect width="760" height="360" fill="#f8fafc" />
   <!-- Title -->
-<p><text x="380" y="28" text-anchor="middle" fill="#64748b" font-size="14" font-weight="600" letter-spacing="1.5">JAVA THREAD LIFECYCLE</text></p>
+  <text x="380" y="28" text-anchor="middle" fill="#64748b" font-size="14" font-weight="600" letter-spacing="1.5">JAVA THREAD LIFECYCLE</text>
   <!-- ══════════════════════════════════════════════
        STATE NODES
        Layout (cx, cy):
@@ -12919,10 +12894,10 @@ SDE2/Senior: skim “The Idea”, focus on “How It Works” and “Interview L
     <text x="460" y="170" text-anchor="middle" fill="#64748b" font-size="8">run() completes</text>
   </g>
   <!-- RUNNABLE ↔ TIMED_WAITING (dim only, not animated in main path) -->
-<p><path d="M 288 212 Q 340 270 424 264" fill="none" stroke="#cbd5e1" stroke-width="1" marker-end="url(#arrow-dim)" stroke-dasharray="3 4" opacity="0.25" />
-<path d="M 424 278 Q 360 310 292 214" fill="none" stroke="#cbd5e1" stroke-width="1" marker-end="url(#arrow-dim)" stroke-dasharray="3 4" opacity="0.25" />
-<text x="348" y="288" text-anchor="middle" fill="#374151" font-size="7.5" opacity="0.5">sleep(ms)</text>
-<text x="316" y="304" text-anchor="middle" fill="#374151" font-size="7.5" opacity="0.5">timeout</text></p>
+  <path d="M 288 212 Q 340 270 424 264" fill="none" stroke="#cbd5e1" stroke-width="1" marker-end="url(#arrow-dim)" stroke-dasharray="3 4" opacity="0.25" />
+  <path d="M 424 278 Q 360 310 292 214" fill="none" stroke="#cbd5e1" stroke-width="1" marker-end="url(#arrow-dim)" stroke-dasharray="3 4" opacity="0.25" />
+  <text x="348" y="288" text-anchor="middle" fill="#374151" font-size="7.5" opacity="0.5">sleep(ms)</text>
+  <text x="316" y="304" text-anchor="middle" fill="#374151" font-size="7.5" opacity="0.5">timeout</text>
   <!-- ══════════════════════════════════════════════
        PROGRESS / STEP INDICATOR
        ══════════════════════════════════════════════ -->
@@ -22175,367 +22150,349 @@ Use synchronous REST/gRPC when the caller needs an immediate result; use async K
     <style>
       /* ── Fonts ── */
       text { font-family: 'Segoe UI', system-ui, sans-serif; }
-<pre><code>  /* ══════════════════════════════════════════
-     TIMING MAP  (total loop = 40s @ 0.2x speed, presented as ~8s visually)
-     0–8s   CLOSED  (normal flow)
-     8–14s  FAILURES accumulate
-     14–18s OPEN    (blocked)
-     18–24s OPEN    (countdown)
-     24–28s HALF-OPEN (probe)
-     28–32s SUCCESS → back CLOSED
-     32–40s CLOSED  (loop tail, sync with 0)
-     ══════════════════════════════════════════ */
-
-  /* ── Background panel for state box ── */
-  #state-panel {
-    animation: stateColor 40s linear infinite;
-  }
-  @keyframes stateColor {
-    0%,  20%   { fill: #10b98133; stroke: #10b981; }   /* CLOSED  */
-    20%, 35%   { fill: #ef444433; stroke: #ef4444; }   /* OPEN    */
-    35%, 60%   { fill: #ef444433; stroke: #ef4444; }   /* OPEN    */
-    60%, 70%   { fill: #f59e0b33; stroke: #f59e0b; }   /* HALF-OPEN */
-    70%, 80%   { fill: #10b98133; stroke: #10b981; }   /* CLOSED again */
-    80%, 100%  { fill: #10b98133; stroke: #10b981; }
-  }
-
-  /* ── State label text ── */
-  #state-label {
-    animation: stateLabel 40s linear infinite;
-    fill: #10b981;
-  }
-  @keyframes stateLabel {
-    0%,  20%   { fill: #10b981; }
-    20%, 60%   { fill: #ef4444; }
-    60%, 70%   { fill: #f59e0b; }
-    70%, 100%  { fill: #10b981; }
-  }
-
-  /* ── Sub-state description ── */
-  #state-desc {
-    animation: descAnim 40s linear infinite;
-    fill: #94a3b8;
-  }
-
-  /* ── Wire / path line colors ── */
-  #wire {
-    animation: wireColor 40s linear infinite;
-  }
-  @keyframes wireColor {
-    0%,  20%   { stroke: #10b981; opacity: 1; }
-    20%, 60%   { stroke: #ef4444; opacity: 0.4; }
-    60%, 70%   { stroke: #f59e0b; opacity: 0.8; }
-    70%, 100%  { stroke: #10b981; opacity: 1; }
-  }
-
-  /* ════════════════════
-     REQUEST DOTS – CLOSED (flow left→right)
-     ════════════════════ */
-  .dot-closed {
-    r: 5;
-    fill: #10b981;
-    opacity: 0;
-  }
-
-  /* dot 1 */
-  #d1 { animation: dotFlow1 40s linear infinite; }
-  @keyframes dotFlow1 {
-    0%        { opacity:0; cx:130; cy:170; }
-    1%        { opacity:1; cx:130; cy:170; }
-    7%        { opacity:1; cx:630; cy:170; }
-    7.5%      { opacity:0; cx:630; cy:170; }
-    20%       { opacity:0; cx:130; cy:170; }
-    /* OPEN – off */
-    60%       { opacity:0; cx:130; cy:170; }
-    /* CLOSED again */
-    71%       { opacity:0; cx:130; cy:170; }
-    72%       { opacity:1; cx:130; cy:170; }
-    78%       { opacity:1; cx:630; cy:170; }
-    79%       { opacity:0; cx:630; cy:170; }
-    100%      { opacity:0; cx:130; cy:170; }
-  }
-  /* dot 2 (offset) */
-  #d2 { animation: dotFlow2 40s linear infinite; }
-  @keyframes dotFlow2 {
-    0%        { opacity:0; cx:130; cy:170; }
-    3%        { opacity:0; cx:130; cy:170; }
-    4%        { opacity:1; cx:130; cy:170; }
-    10%       { opacity:1; cx:630; cy:170; }
-    10.5%     { opacity:0; cx:630; cy:170; }
-    20%       { opacity:0; cx:130; cy:170; }
-    60%       { opacity:0; cx:130; cy:170; }
-    74%       { opacity:0; cx:130; cy:170; }
-    75%       { opacity:1; cx:130; cy:170; }
-    81%       { opacity:1; cx:630; cy:170; }
-    81.5%     { opacity:0; cx:630; cy:170; }
-    100%      { opacity:0; cx:130; cy:170; }
-  }
-  /* dot 3 */
-  #d3 { animation: dotFlow3 40s linear infinite; }
-  @keyframes dotFlow3 {
-    0%        { opacity:0; cx:130; cy:170; }
-    13%       { opacity:0; cx:130; cy:170; }
-    14%       { opacity:1; cx:130; cy:170; }
-    20%       { opacity:0; cx:130; cy:170; }  /* cut off at OPEN */
-    60%       { opacity:0; cx:130; cy:170; }
-    86%       { opacity:0; cx:130; cy:170; }
-    87%       { opacity:1; cx:130; cy:170; }
-    93%       { opacity:1; cx:630; cy:170; }
-    94%       { opacity:0; cx:630; cy:170; }
-    100%      { opacity:0; cx:130; cy:170; }
-  }
-
-  /* ════════════════════
-     FAILURE DOTS (red, bounce back)
-     ════════════════════ */
-  /* Failure dot 1 – crosses then bounces at breaker */
-  #f1 { animation: failDot1 40s linear infinite; }
-  @keyframes failDot1 {
-    0%        { opacity:0; cx:130; cy:170; fill:#ef4444; }
-    20%       { opacity:0; cx:130; cy:170; fill:#ef4444; }
-    20.5%     { opacity:1; cx:130; cy:170; fill:#ef4444; }
-    22%       { opacity:1; cx:380; cy:170; fill:#ef4444; } /* hits breaker */
-    23%       { opacity:1; cx:300; cy:170; fill:#ef4444; } /* bounce */
-    23.5%     { opacity:0; cx:250; cy:170; fill:#ef4444; }
-    60%       { opacity:0; cx:130; cy:170; fill:#ef4444; }
-    100%      { opacity:0; cx:130; cy:170; fill:#ef4444; }
-  }
-  #f2 { animation: failDot2 40s linear infinite; }
-  @keyframes failDot2 {
-    0%,25%    { opacity:0; cx:130; cy:170; fill:#ef4444; }
-    25.5%     { opacity:1; cx:130; cy:170; fill:#ef4444; }
-    27%       { opacity:1; cx:380; cy:170; fill:#ef4444; }
-    28%       { opacity:1; cx:300; cy:170; fill:#ef4444; }
-    28.5%     { opacity:0; cx:250; cy:170; fill:#ef4444; }
-    60%       { opacity:0; cx:130; cy:170; fill:#ef4444; }
-    100%      { opacity:0; cx:130; cy:170; fill:#ef4444; }
-  }
-  #f3 { animation: failDot3 40s linear infinite; }
-  @keyframes failDot3 {
-    0%,30%    { opacity:0; cx:130; cy:170; fill:#ef4444; }
-    30.5%     { opacity:1; cx:130; cy:170; fill:#ef4444; }
-    32%       { opacity:1; cx:380; cy:170; fill:#ef4444; }
-    33%       { opacity:1; cx:300; cy:170; fill:#ef4444; }
-    33.5%     { opacity:0; cx:250; cy:170; fill:#ef4444; }
-    60%       { opacity:0; cx:130; cy:170; fill:#ef4444; }
-    100%      { opacity:0; cx:130; cy:170; fill:#ef4444; }
-  }
-
-  /* ════════════════════
-     HALF-OPEN probe dot (amber)
-     ════════════════════ */
-  #probe { animation: probeDot 40s linear infinite; fill:#f59e0b; }
-  @keyframes probeDot {
-    0%,60%    { opacity:0; cx:130; cy:170; }
-    60.5%     { opacity:1; cx:130; cy:170; }
-    64%       { opacity:1; cx:630; cy:170; }
-    64.5%     { opacity:0; cx:630; cy:170; }
-    70%       { opacity:0; cx:130; cy:170; }
-    100%      { opacity:0; cx:130; cy:170; }
-  }
-
-  /* ════════════════════
-     BREAKER SYMBOL (switch icon in center)
-     ════════════════════ */
-  #breaker-line {
-    animation: breakerSwitch 40s linear infinite;
-    stroke-width: 3;
-    stroke-linecap: round;
-  }
-  @keyframes breakerSwitch {
-    /* CLOSED: line goes straight across (connected) */
-    0%,  19.9% { stroke: #10b981; }
-    20%, 59.9% { stroke: #ef4444; }
-    60%, 69.9% { stroke: #f59e0b; }
-    70%, 100%  { stroke: #10b981; }
-  }
-  /* The breaker "arm" angle */
-  #breaker-arm {
-    transform-origin: 370px 170px;
-    animation: breakerArm 40s linear infinite;
-  }
-  @keyframes breakerArm {
-    0%,  20%   { transform: rotate(0deg); }     /* CLOSED – flat */
-    20.1%      { transform: rotate(-45deg); }    /* OPEN – kicked up */
-    20%, 60%   { transform: rotate(-45deg); }
-    60.1%      { transform: rotate(-20deg); }    /* HALF-OPEN – partial */
-    60%, 70%   { transform: rotate(-20deg); }
-    70.1%      { transform: rotate(0deg); }      /* CLOSED again */
-    70%, 100%  { transform: rotate(0deg); }
-  }
-
-  /* ════════════════════
-     FAILURE COUNTER
-     ════════════════════ */
-  .fail-count {
-    fill: #ef4444;
-    font-size: 13px;
-    font-weight: 700;
-    opacity: 0;
-  }
-  #fc1 { animation: showFc1 40s linear infinite; }
-  @keyframes showFc1 {
-    0%,19%  { opacity:0; }
-    19.5%   { opacity:1; }
-    21%     { opacity:1; }
-    22%     { opacity:0; }
-    100%    { opacity:0; }
-  }
-  #fc2 { animation: showFc2 40s linear infinite; }
-  @keyframes showFc2 {
-    0%,22%  { opacity:0; }
-    22.5%   { opacity:1; }
-    24%     { opacity:1; }
-    25%     { opacity:0; }
-    100%    { opacity:0; }
-  }
-  #fc3 { animation: showFc3 40s linear infinite; }
-  @keyframes showFc3 {
-    0%,25%  { opacity:0; }
-    25.5%   { opacity:1; }
-    27%     { opacity:1; }
-    28%     { opacity:0; }
-    100%    { opacity:0; }
-  }
-  #fc4 { animation: showFc4 40s linear infinite; }
-  @keyframes showFc4 {
-    0%,28%  { opacity:0; }
-    28.5%   { opacity:1; }
-    30%     { opacity:1; }
-    31%     { opacity:0; }
-    100%    { opacity:0; }
-  }
-  #fc5 { animation: showFc5 40s linear infinite; }
-  @keyframes showFc5 {
-    0%,31%  { opacity:0; }
-    31.5%   { opacity:1; }
-    35%     { opacity:1; }
-    36%     { opacity:0; }
-    100%    { opacity:0; }
-  }
-
-  /* ════════════════════
-     COUNTDOWN TIMER
-     ════════════════════ */
-  .countdown { fill: #94a3b8; font-size: 12px; }
-  #timer-group { animation: timerVis 40s linear infinite; opacity: 0; }
-  @keyframes timerVis {
-    0%,35%   { opacity:0; }
-    35.5%    { opacity:1; }
-    60%      { opacity:1; }
-    61%      { opacity:0; }
-    100%     { opacity:0; }
-  }
-  #timer-bar-fg {
-    animation: timerBar 40s linear infinite;
-    fill: #ef4444;
-  }
-  @keyframes timerBar {
-    0%,35%  { width:100; }
-    60%     { width:0; }
-    100%    { width:100; }
-  }
-
-  /* ════════════════════
-     TRANSITION LABELS (arrows + text)
-     ════════════════════ */
-  .trans-label { font-size: 10px; fill: #64748b; }
-  #lbl-open  { animation: lblOpen 40s linear infinite; opacity:0; }
-  @keyframes lblOpen {
-    0%,19%  { opacity:0; }
-    20%     { opacity:1; }
-    21%     { opacity:0; }
-    100%    { opacity:0; }
-  }
-  #lbl-halfopen { animation: lblHalf 40s linear infinite; opacity:0; }
-  @keyframes lblHalf {
-    0%,59%  { opacity:0; }
-    60%     { opacity:1; }
-    61%     { opacity:0; }
-    100%    { opacity:0; }
-  }
-  #lbl-closed { animation: lblClosed 40s linear infinite; opacity:0; }
-  @keyframes lblClosed {
-    0%,69%  { opacity:0; }
-    70%     { opacity:1; }
-    71%     { opacity:0; }
-    100%    { opacity:0; }
-  }
-
-  /* ════════════════════
-     "REJECTED" badge
-     ════════════════════ */
-  #rejected-badge {
-    animation: rejectedVis 40s linear infinite;
-    opacity: 0;
-  }
-  @keyframes rejectedVis {
-    0%,20%  { opacity:0; }
-    22%     { opacity:1; }
-    23%     { opacity:0; }
-    25%     { opacity:1; }
-    26%     { opacity:0; }
-    28%     { opacity:1; }
-    29%     { opacity:0; }
-    31%     { opacity:1; }
-    32%     { opacity:0; }
-    100%    { opacity:0; }
-  }
-
-  /* ════════════════════
-     SUCCESS badge (HALF-OPEN)
-     ════════════════════ */
-  #success-badge {
-    animation: successVis 40s linear infinite;
-    opacity: 0;
-  }
-  @keyframes successVis {
-    0%,64%  { opacity:0; }
-    65%     { opacity:1; }
-    70%     { opacity:1; }
-    71%     { opacity:0; }
-    100%    { opacity:0; }
-  }
-
-  /* ── Glow pulse on state box ── */
-  #state-glow {
-    animation: glowPulse 2s ease-in-out infinite, glowColor 40s linear infinite;
-    opacity: 0.3;
-  }
-  @keyframes glowPulse {
-    0%,100% { opacity:0.15; }
-    50%     { opacity:0.35; }
-  }
-  @keyframes glowColor {
-    0%,20%  { fill:#10b981; }
-    20%,60% { fill:#ef4444; }
-    60%,70% { fill:#f59e0b; }
-    70%,100%{ fill:#10b981; }
-  }
-&lt;/style&gt;
-
-&lt;!-- Arrow marker --&gt;
-&lt;marker id="arrowGreen" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"&gt;
-  &lt;path d="M0,0 L0,6 L8,3 z" fill="#10b981"/&gt;
-&lt;/marker&gt;
-&lt;marker id="arrowGray" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"&gt;
-  &lt;path d="M0,0 L0,6 L8,3 z" fill="#64748b"/&gt;
-&lt;/marker&gt;
-&lt;marker id="arrowAmber" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"&gt;
-  &lt;path d="M0,0 L0,6 L8,3 z" fill="#f59e0b"/&gt;
-&lt;/marker&gt;
-
-&lt;!-- Filter: glow --&gt;
-&lt;filter id="glow" x="-30%" y="-30%" width="160%" height="160%"&gt;
-  &lt;feGaussianBlur stdDeviation="4" result="blur"/&gt;
-  &lt;feMerge&gt;&lt;feMergeNode in="blur"/&gt;&lt;feMergeNode in="SourceGraphic"/&gt;&lt;/feMerge&gt;
-&lt;/filter&gt;
-&lt;filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%"&gt;
-  &lt;feGaussianBlur stdDeviation="8" result="blur"/&gt;
-  &lt;feMerge&gt;&lt;feMergeNode in="blur"/&gt;&lt;feMergeNode in="SourceGraphic"/&gt;&lt;/feMerge&gt;
-&lt;/filter&gt;
-</code></pre>
-  
+      /* ══════════════════════════════════════════
+         TIMING MAP  (total loop = 40s @ 0.2x speed, presented as ~8s visually)
+         0–8s   CLOSED  (normal flow)
+         8–14s  FAILURES accumulate
+         14–18s OPEN    (blocked)
+         18–24s OPEN    (countdown)
+         24–28s HALF-OPEN (probe)
+         28–32s SUCCESS → back CLOSED
+         32–40s CLOSED  (loop tail, sync with 0)
+         ══════════════════════════════════════════ */
+      /* ── Background panel for state box ── */
+      #state-panel {
+        animation: stateColor 40s linear infinite;
+      }
+      @keyframes stateColor {
+        0%,  20%   { fill: #10b98133; stroke: #10b981; }   /* CLOSED  */
+        20%, 35%   { fill: #ef444433; stroke: #ef4444; }   /* OPEN    */
+        35%, 60%   { fill: #ef444433; stroke: #ef4444; }   /* OPEN    */
+        60%, 70%   { fill: #f59e0b33; stroke: #f59e0b; }   /* HALF-OPEN */
+        70%, 80%   { fill: #10b98133; stroke: #10b981; }   /* CLOSED again */
+        80%, 100%  { fill: #10b98133; stroke: #10b981; }
+      }
+      /* ── State label text ── */
+      #state-label {
+        animation: stateLabel 40s linear infinite;
+        fill: #10b981;
+      }
+      @keyframes stateLabel {
+        0%,  20%   { fill: #10b981; }
+        20%, 60%   { fill: #ef4444; }
+        60%, 70%   { fill: #f59e0b; }
+        70%, 100%  { fill: #10b981; }
+      }
+      /* ── Sub-state description ── */
+      #state-desc {
+        animation: descAnim 40s linear infinite;
+        fill: #94a3b8;
+      }
+      /* ── Wire / path line colors ── */
+      #wire {
+        animation: wireColor 40s linear infinite;
+      }
+      @keyframes wireColor {
+        0%,  20%   { stroke: #10b981; opacity: 1; }
+        20%, 60%   { stroke: #ef4444; opacity: 0.4; }
+        60%, 70%   { stroke: #f59e0b; opacity: 0.8; }
+        70%, 100%  { stroke: #10b981; opacity: 1; }
+      }
+      /* ════════════════════
+         REQUEST DOTS – CLOSED (flow left→right)
+         ════════════════════ */
+      .dot-closed {
+        r: 5;
+        fill: #10b981;
+        opacity: 0;
+      }
+      /* dot 1 */
+      #d1 { animation: dotFlow1 40s linear infinite; }
+      @keyframes dotFlow1 {
+        0%        { opacity:0; cx:130; cy:170; }
+        1%        { opacity:1; cx:130; cy:170; }
+        7%        { opacity:1; cx:630; cy:170; }
+        7.5%      { opacity:0; cx:630; cy:170; }
+        20%       { opacity:0; cx:130; cy:170; }
+        /* OPEN – off */
+        60%       { opacity:0; cx:130; cy:170; }
+        /* CLOSED again */
+        71%       { opacity:0; cx:130; cy:170; }
+        72%       { opacity:1; cx:130; cy:170; }
+        78%       { opacity:1; cx:630; cy:170; }
+        79%       { opacity:0; cx:630; cy:170; }
+        100%      { opacity:0; cx:130; cy:170; }
+      }
+      /* dot 2 (offset) */
+      #d2 { animation: dotFlow2 40s linear infinite; }
+      @keyframes dotFlow2 {
+        0%        { opacity:0; cx:130; cy:170; }
+        3%        { opacity:0; cx:130; cy:170; }
+        4%        { opacity:1; cx:130; cy:170; }
+        10%       { opacity:1; cx:630; cy:170; }
+        10.5%     { opacity:0; cx:630; cy:170; }
+        20%       { opacity:0; cx:130; cy:170; }
+        60%       { opacity:0; cx:130; cy:170; }
+        74%       { opacity:0; cx:130; cy:170; }
+        75%       { opacity:1; cx:130; cy:170; }
+        81%       { opacity:1; cx:630; cy:170; }
+        81.5%     { opacity:0; cx:630; cy:170; }
+        100%      { opacity:0; cx:130; cy:170; }
+      }
+      /* dot 3 */
+      #d3 { animation: dotFlow3 40s linear infinite; }
+      @keyframes dotFlow3 {
+        0%        { opacity:0; cx:130; cy:170; }
+        13%       { opacity:0; cx:130; cy:170; }
+        14%       { opacity:1; cx:130; cy:170; }
+        20%       { opacity:0; cx:130; cy:170; }  /* cut off at OPEN */
+        60%       { opacity:0; cx:130; cy:170; }
+        86%       { opacity:0; cx:130; cy:170; }
+        87%       { opacity:1; cx:130; cy:170; }
+        93%       { opacity:1; cx:630; cy:170; }
+        94%       { opacity:0; cx:630; cy:170; }
+        100%      { opacity:0; cx:130; cy:170; }
+      }
+      /* ════════════════════
+         FAILURE DOTS (red, bounce back)
+         ════════════════════ */
+      /* Failure dot 1 – crosses then bounces at breaker */
+      #f1 { animation: failDot1 40s linear infinite; }
+      @keyframes failDot1 {
+        0%        { opacity:0; cx:130; cy:170; fill:#ef4444; }
+        20%       { opacity:0; cx:130; cy:170; fill:#ef4444; }
+        20.5%     { opacity:1; cx:130; cy:170; fill:#ef4444; }
+        22%       { opacity:1; cx:380; cy:170; fill:#ef4444; } /* hits breaker */
+        23%       { opacity:1; cx:300; cy:170; fill:#ef4444; } /* bounce */
+        23.5%     { opacity:0; cx:250; cy:170; fill:#ef4444; }
+        60%       { opacity:0; cx:130; cy:170; fill:#ef4444; }
+        100%      { opacity:0; cx:130; cy:170; fill:#ef4444; }
+      }
+      #f2 { animation: failDot2 40s linear infinite; }
+      @keyframes failDot2 {
+        0%,25%    { opacity:0; cx:130; cy:170; fill:#ef4444; }
+        25.5%     { opacity:1; cx:130; cy:170; fill:#ef4444; }
+        27%       { opacity:1; cx:380; cy:170; fill:#ef4444; }
+        28%       { opacity:1; cx:300; cy:170; fill:#ef4444; }
+        28.5%     { opacity:0; cx:250; cy:170; fill:#ef4444; }
+        60%       { opacity:0; cx:130; cy:170; fill:#ef4444; }
+        100%      { opacity:0; cx:130; cy:170; fill:#ef4444; }
+      }
+      #f3 { animation: failDot3 40s linear infinite; }
+      @keyframes failDot3 {
+        0%,30%    { opacity:0; cx:130; cy:170; fill:#ef4444; }
+        30.5%     { opacity:1; cx:130; cy:170; fill:#ef4444; }
+        32%       { opacity:1; cx:380; cy:170; fill:#ef4444; }
+        33%       { opacity:1; cx:300; cy:170; fill:#ef4444; }
+        33.5%     { opacity:0; cx:250; cy:170; fill:#ef4444; }
+        60%       { opacity:0; cx:130; cy:170; fill:#ef4444; }
+        100%      { opacity:0; cx:130; cy:170; fill:#ef4444; }
+      }
+      /* ════════════════════
+         HALF-OPEN probe dot (amber)
+         ════════════════════ */
+      #probe { animation: probeDot 40s linear infinite; fill:#f59e0b; }
+      @keyframes probeDot {
+        0%,60%    { opacity:0; cx:130; cy:170; }
+        60.5%     { opacity:1; cx:130; cy:170; }
+        64%       { opacity:1; cx:630; cy:170; }
+        64.5%     { opacity:0; cx:630; cy:170; }
+        70%       { opacity:0; cx:130; cy:170; }
+        100%      { opacity:0; cx:130; cy:170; }
+      }
+      /* ════════════════════
+         BREAKER SYMBOL (switch icon in center)
+         ════════════════════ */
+      #breaker-line {
+        animation: breakerSwitch 40s linear infinite;
+        stroke-width: 3;
+        stroke-linecap: round;
+      }
+      @keyframes breakerSwitch {
+        /* CLOSED: line goes straight across (connected) */
+        0%,  19.9% { stroke: #10b981; }
+        20%, 59.9% { stroke: #ef4444; }
+        60%, 69.9% { stroke: #f59e0b; }
+        70%, 100%  { stroke: #10b981; }
+      }
+      /* The breaker "arm" angle */
+      #breaker-arm {
+        transform-origin: 370px 170px;
+        animation: breakerArm 40s linear infinite;
+      }
+      @keyframes breakerArm {
+        0%,  20%   { transform: rotate(0deg); }     /* CLOSED – flat */
+        20.1%      { transform: rotate(-45deg); }    /* OPEN – kicked up */
+        20%, 60%   { transform: rotate(-45deg); }
+        60.1%      { transform: rotate(-20deg); }    /* HALF-OPEN – partial */
+        60%, 70%   { transform: rotate(-20deg); }
+        70.1%      { transform: rotate(0deg); }      /* CLOSED again */
+        70%, 100%  { transform: rotate(0deg); }
+      }
+      /* ════════════════════
+         FAILURE COUNTER
+         ════════════════════ */
+      .fail-count {
+        fill: #ef4444;
+        font-size: 13px;
+        font-weight: 700;
+        opacity: 0;
+      }
+      #fc1 { animation: showFc1 40s linear infinite; }
+      @keyframes showFc1 {
+        0%,19%  { opacity:0; }
+        19.5%   { opacity:1; }
+        21%     { opacity:1; }
+        22%     { opacity:0; }
+        100%    { opacity:0; }
+      }
+      #fc2 { animation: showFc2 40s linear infinite; }
+      @keyframes showFc2 {
+        0%,22%  { opacity:0; }
+        22.5%   { opacity:1; }
+        24%     { opacity:1; }
+        25%     { opacity:0; }
+        100%    { opacity:0; }
+      }
+      #fc3 { animation: showFc3 40s linear infinite; }
+      @keyframes showFc3 {
+        0%,25%  { opacity:0; }
+        25.5%   { opacity:1; }
+        27%     { opacity:1; }
+        28%     { opacity:0; }
+        100%    { opacity:0; }
+      }
+      #fc4 { animation: showFc4 40s linear infinite; }
+      @keyframes showFc4 {
+        0%,28%  { opacity:0; }
+        28.5%   { opacity:1; }
+        30%     { opacity:1; }
+        31%     { opacity:0; }
+        100%    { opacity:0; }
+      }
+      #fc5 { animation: showFc5 40s linear infinite; }
+      @keyframes showFc5 {
+        0%,31%  { opacity:0; }
+        31.5%   { opacity:1; }
+        35%     { opacity:1; }
+        36%     { opacity:0; }
+        100%    { opacity:0; }
+      }
+      /* ════════════════════
+         COUNTDOWN TIMER
+         ════════════════════ */
+      .countdown { fill: #94a3b8; font-size: 12px; }
+      #timer-group { animation: timerVis 40s linear infinite; opacity: 0; }
+      @keyframes timerVis {
+        0%,35%   { opacity:0; }
+        35.5%    { opacity:1; }
+        60%      { opacity:1; }
+        61%      { opacity:0; }
+        100%     { opacity:0; }
+      }
+      #timer-bar-fg {
+        animation: timerBar 40s linear infinite;
+        fill: #ef4444;
+      }
+      @keyframes timerBar {
+        0%,35%  { width:100; }
+        60%     { width:0; }
+        100%    { width:100; }
+      }
+      /* ════════════════════
+         TRANSITION LABELS (arrows + text)
+         ════════════════════ */
+      .trans-label { font-size: 10px; fill: #64748b; }
+      #lbl-open  { animation: lblOpen 40s linear infinite; opacity:0; }
+      @keyframes lblOpen {
+        0%,19%  { opacity:0; }
+        20%     { opacity:1; }
+        21%     { opacity:0; }
+        100%    { opacity:0; }
+      }
+      #lbl-halfopen { animation: lblHalf 40s linear infinite; opacity:0; }
+      @keyframes lblHalf {
+        0%,59%  { opacity:0; }
+        60%     { opacity:1; }
+        61%     { opacity:0; }
+        100%    { opacity:0; }
+      }
+      #lbl-closed { animation: lblClosed 40s linear infinite; opacity:0; }
+      @keyframes lblClosed {
+        0%,69%  { opacity:0; }
+        70%     { opacity:1; }
+        71%     { opacity:0; }
+        100%    { opacity:0; }
+      }
+      /* ════════════════════
+         "REJECTED" badge
+         ════════════════════ */
+      #rejected-badge {
+        animation: rejectedVis 40s linear infinite;
+        opacity: 0;
+      }
+      @keyframes rejectedVis {
+        0%,20%  { opacity:0; }
+        22%     { opacity:1; }
+        23%     { opacity:0; }
+        25%     { opacity:1; }
+        26%     { opacity:0; }
+        28%     { opacity:1; }
+        29%     { opacity:0; }
+        31%     { opacity:1; }
+        32%     { opacity:0; }
+        100%    { opacity:0; }
+      }
+      /* ════════════════════
+         SUCCESS badge (HALF-OPEN)
+         ════════════════════ */
+      #success-badge {
+        animation: successVis 40s linear infinite;
+        opacity: 0;
+      }
+      @keyframes successVis {
+        0%,64%  { opacity:0; }
+        65%     { opacity:1; }
+        70%     { opacity:1; }
+        71%     { opacity:0; }
+        100%    { opacity:0; }
+      }
+      /* ── Glow pulse on state box ── */
+      #state-glow {
+        animation: glowPulse 2s ease-in-out infinite, glowColor 40s linear infinite;
+        opacity: 0.3;
+      }
+      @keyframes glowPulse {
+        0%,100% { opacity:0.15; }
+        50%     { opacity:0.35; }
+      }
+      @keyframes glowColor {
+        0%,20%  { fill:#10b981; }
+        20%,60% { fill:#ef4444; }
+        60%,70% { fill:#f59e0b; }
+        70%,100%{ fill:#10b981; }
+      }
+    </style>
+    <!-- Arrow marker -->
+    <marker id="arrowGreen" markerwidth="8" markerheight="8" refx="6" refy="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#10b981" />
+    </marker>
+    <marker id="arrowGray" markerwidth="8" markerheight="8" refx="6" refy="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#64748b" />
+    </marker>
+    <marker id="arrowAmber" markerwidth="8" markerheight="8" refx="6" refy="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#f59e0b" />
+    </marker>
+    <!-- Filter: glow -->
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <fegaussianblur stddeviation="4" result="blur" />
+      <femerge><femergenode in="blur" /><femergenode in="SourceGraphic" /></femerge>
+    </filter>
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <fegaussianblur stddeviation="8" result="blur" />
+      <femerge><femergenode in="blur" /><femergenode in="SourceGraphic" /></femerge>
+    </filter>
+  </defs>
   <!-- ══ BACKGROUND ══ -->
   <rect width="760" height="340" fill="#f8fafc" />
   <!-- Grid lines (subtle) -->
@@ -22591,12 +22548,12 @@ Use synchronous REST/gRPC when the caller needs an immediate result; use async K
     </line>
   </g>
   <!-- ══ STATE PANEL (center top) ══ -->
-<p><rect id="state-panel" x="295" y="65" width="170" height="55" rx="10" fill="#10b98133" stroke="#10b981" stroke-width="2" /></p>
+  <rect id="state-panel" x="295" y="65" width="170" height="55" rx="10" fill="#10b98133" stroke="#10b981" stroke-width="2" />
   <!-- State name -->
-<p><text id="state-label" x="380" y="89" text-anchor="middle" font-size="18" font-weight="800" letter-spacing="2">
-CLOSED
-<animate attributename="textContent" values="CLOSED;CLOSED;OPEN;OPEN;HALF-OPEN;HALF-OPEN;CLOSED;CLOSED" keytimes="0;0.199;0.2;0.599;0.6;0.699;0.7;1" dur="40s" repeatcount="indefinite" />
-</text></p>
+  <text id="state-label" x="380" y="89" text-anchor="middle" font-size="18" font-weight="800" letter-spacing="2">
+    CLOSED
+    <animate attributename="textContent" values="CLOSED;CLOSED;OPEN;OPEN;HALF-OPEN;HALF-OPEN;CLOSED;CLOSED" keytimes="0;0.199;0.2;0.599;0.6;0.699;0.7;1" dur="40s" repeatcount="indefinite" />
+  </text>
   <!-- State sub-description -->
   <text x="380" y="108" text-anchor="middle" fill="#64748b" font-size="10">
     <animate attributename="textContent" values="Requests flowing normally;Requests flowing normally;All requests rejected;All requests rejected;Probe request allowed;Probe request allowed;Requests flowing normally;Requests flowing normally" keytimes="0;0.199;0.2;0.599;0.6;0.699;0.7;1" dur="40s" repeatcount="indefinite" />
@@ -22681,7 +22638,7 @@ CLOSED
   </g>
   <!-- ══ BOTTOM DIVIDER ══ -->
   <line x1="40" y1="295" x2="720" y2="295" stroke="#e2e8f0" stroke-width="1" />
-
+</svg>
 <hr>
 <h4 id="the-idea-4-9"><a class="header" href="#the-idea-4-9">The Idea</a></h4>
 <p>Imagine a house electrical circuit breaker. When current exceeds a safe threshold — because of a short circuit somewhere downstream — the breaker trips open, cutting the circuit. You do not get a catastrophic meltdown; you get a controlled failure. You fix the problem, then manually reset the breaker to restore power.</p>
@@ -24147,7 +24104,7 @@ public class SecurityConfig {
 <hr>
 <p><strong>Quick Revision (one line):</strong>
 Secure microservices with JWT validation at the API Gateway for external clients, mTLS or OAuth2 client credentials for service-to-service calls, fine-grained authorisation in each service for resource-level decisions, and secrets managed via Vault — never trust the internal network implicitly.</p>
-</style></defs></svg><div style="break-before: page; page-break-before: always;"></div>
+<div style="break-before: page; page-break-before: always;"></div>
 <h1 id="volume-3-backend-systems-3"><a class="header" href="#volume-3-backend-systems-3">Volume 3: Backend Systems</a></h1>
 <h1 id="chapter-11-kafka"><a class="header" href="#chapter-11-kafka">Chapter 11: Kafka</a></h1>
 <hr>
@@ -24187,139 +24144,124 @@ SDE2/Senior: skim “The Idea”, focus on “How It Works” and “Interview L
     <style>
       /* ── Fonts &amp; base ── */
       text { font-family: 'Courier New', monospace; fill: #e2e8f0; }
-<pre><code>  /* ── Producer pulse ── */
-  @keyframes producerPulse {
-    0%, 100% { opacity: 1; }
-    50%       { opacity: 0.7; }
-  }
-
-  /* ── Message block: P0 ── */
-  @keyframes msgP0 {
-    0%         { transform: translateX(-60px); opacity: 0; }
-    8%         { transform: translateX(0);     opacity: 1; }
-    45%        { transform: translateX(0);     opacity: 1; }
-    55%        { transform: translateX(0);     opacity: 0; }
-    100%       { transform: translateX(0);     opacity: 0; }
-  }
-  /* ── Message block: P1 ── */
-  @keyframes msgP1 {
-    0%,  18%   { transform: translateX(-60px); opacity: 0; }
-    26%        { transform: translateX(0);     opacity: 1; }
-    55%        { transform: translateX(0);     opacity: 1; }
-    65%        { transform: translateX(0);     opacity: 0; }
-    100%       { transform: translateX(0);     opacity: 0; }
-  }
-  /* ── Message block: P2 ── */
-  @keyframes msgP2 {
-    0%,  34%   { transform: translateX(-60px); opacity: 0; }
-    42%        { transform: translateX(0);     opacity: 1; }
-    70%        { transform: translateX(0);     opacity: 1; }
-    80%        { transform: translateX(0);     opacity: 0; }
-    100%       { transform: translateX(0);     opacity: 0; }
-  }
-
-  /* ── Offset counter flash ── */
-  @keyframes offsetP0 {
-    0%,  7%   { opacity: 0; }
-    8%,  54%  { opacity: 1; }
-    55%, 100% { opacity: 0; }
-  }
-  @keyframes offsetP1 {
-    0%,  25%  { opacity: 0; }
-    26%, 64%  { opacity: 1; }
-    65%, 100% { opacity: 0; }
-  }
-  @keyframes offsetP2 {
-    0%,  41%  { opacity: 0; }
-    42%, 79%  { opacity: 1; }
-    80%, 100% { opacity: 0; }
-  }
-
-  /* ── Consumer pull arrows ── */
-  @keyframes arrowP0 {
-    0%,  44%  { stroke-dashoffset: 80; opacity: 0; }
-    46%        { opacity: 1; }
-    55%        { stroke-dashoffset: 0; opacity: 1; }
-    62%        { opacity: 0; }
-    100%       { stroke-dashoffset: 80; opacity: 0; }
-  }
-  @keyframes arrowP1 {
-    0%,  62%  { stroke-dashoffset: 80; opacity: 0; }
-    64%        { opacity: 1; }
-    73%        { stroke-dashoffset: 0; opacity: 1; }
-    80%        { opacity: 0; }
-    100%       { stroke-dashoffset: 80; opacity: 0; }
-  }
-  @keyframes arrowP2 {
-    0%,  78%  { stroke-dashoffset: 80; opacity: 0; }
-    80%        { opacity: 1; }
-    90%        { stroke-dashoffset: 0; opacity: 1; }
-    97%        { opacity: 0; }
-    100%       { stroke-dashoffset: 80; opacity: 0; }
-  }
-
-  /* ── Consumer green flash ── */
-  @keyframes consumerFlashC0 {
-    0%,  54%  { fill: #10b981; }
-    55%,  62% { fill: #34d399; }
-    63%, 100% { fill: #10b981; }
-  }
-  @keyframes consumerFlashC1 {
-    0%,  72%  { fill: #10b981; }
-    73%,  80% { fill: #34d399; }
-    81%, 100% { fill: #10b981; }
-  }
-  @keyframes consumerFlashC2 {
-    0%,  89%  { fill: #10b981; }
-    90%,  97% { fill: #34d399; }
-    98%, 100% { fill: #10b981; }
-  }
-
-  /* ── Group label blink ── */
-  @keyframes groupLabel {
-    0%,  10%  { opacity: 0; }
-    15%,  85% { opacity: 1; }
-    90%, 100% { opacity: 0; }
-  }
-
-  /* ── Producer line dash flow ── */
-  @keyframes dashFlow {
-    0%   { stroke-dashoffset: 20; }
-    100% { stroke-dashoffset: 0; }
-  }
-
-  .producer-box   { animation: producerPulse 6s infinite; }
-
-  .msg-p0  { animation: msgP0 6s infinite; }
-  .msg-p1  { animation: msgP1 6s infinite; }
-  .msg-p2  { animation: msgP2 6s infinite; }
-
-  .off-p0  { animation: offsetP0 6s infinite; }
-  .off-p1  { animation: offsetP1 6s infinite; }
-  .off-p2  { animation: offsetP2 6s infinite; }
-
-  .arrow-p0 { animation: arrowP0 6s infinite; }
-  .arrow-p1 { animation: arrowP1 6s infinite; }
-  .arrow-p2 { animation: arrowP2 6s infinite; }
-
-  .consumer-c0 { animation: consumerFlashC0 6s infinite; }
-  .consumer-c1 { animation: consumerFlashC1 6s infinite; }
-  .consumer-c2 { animation: consumerFlashC2 6s infinite; }
-
-  .group-label { animation: groupLabel 6s infinite; }
-
-  .prod-line { animation: dashFlow 0.6s linear infinite; }
-&lt;/style&gt;
-
-&lt;!-- arrowhead markers --&gt;
-&lt;marker id="arrowAmber" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"&gt;
-  &lt;path d="M0,0 L0,6 L8,3 z" fill="#f59e0b"/&gt;
-&lt;/marker&gt;
-&lt;marker id="arrowGreen" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"&gt;
-  &lt;path d="M0,0 L0,6 L8,3 z" fill="#10b981"/&gt;
-&lt;/marker&gt;
-</code></pre>
-  
+      /* ── Producer pulse ── */
+      @keyframes producerPulse {
+        0%, 100% { opacity: 1; }
+        50%       { opacity: 0.7; }
+      }
+      /* ── Message block: P0 ── */
+      @keyframes msgP0 {
+        0%         { transform: translateX(-60px); opacity: 0; }
+        8%         { transform: translateX(0);     opacity: 1; }
+        45%        { transform: translateX(0);     opacity: 1; }
+        55%        { transform: translateX(0);     opacity: 0; }
+        100%       { transform: translateX(0);     opacity: 0; }
+      }
+      /* ── Message block: P1 ── */
+      @keyframes msgP1 {
+        0%,  18%   { transform: translateX(-60px); opacity: 0; }
+        26%        { transform: translateX(0);     opacity: 1; }
+        55%        { transform: translateX(0);     opacity: 1; }
+        65%        { transform: translateX(0);     opacity: 0; }
+        100%       { transform: translateX(0);     opacity: 0; }
+      }
+      /* ── Message block: P2 ── */
+      @keyframes msgP2 {
+        0%,  34%   { transform: translateX(-60px); opacity: 0; }
+        42%        { transform: translateX(0);     opacity: 1; }
+        70%        { transform: translateX(0);     opacity: 1; }
+        80%        { transform: translateX(0);     opacity: 0; }
+        100%       { transform: translateX(0);     opacity: 0; }
+      }
+      /* ── Offset counter flash ── */
+      @keyframes offsetP0 {
+        0%,  7%   { opacity: 0; }
+        8%,  54%  { opacity: 1; }
+        55%, 100% { opacity: 0; }
+      }
+      @keyframes offsetP1 {
+        0%,  25%  { opacity: 0; }
+        26%, 64%  { opacity: 1; }
+        65%, 100% { opacity: 0; }
+      }
+      @keyframes offsetP2 {
+        0%,  41%  { opacity: 0; }
+        42%, 79%  { opacity: 1; }
+        80%, 100% { opacity: 0; }
+      }
+      /* ── Consumer pull arrows ── */
+      @keyframes arrowP0 {
+        0%,  44%  { stroke-dashoffset: 80; opacity: 0; }
+        46%        { opacity: 1; }
+        55%        { stroke-dashoffset: 0; opacity: 1; }
+        62%        { opacity: 0; }
+        100%       { stroke-dashoffset: 80; opacity: 0; }
+      }
+      @keyframes arrowP1 {
+        0%,  62%  { stroke-dashoffset: 80; opacity: 0; }
+        64%        { opacity: 1; }
+        73%        { stroke-dashoffset: 0; opacity: 1; }
+        80%        { opacity: 0; }
+        100%       { stroke-dashoffset: 80; opacity: 0; }
+      }
+      @keyframes arrowP2 {
+        0%,  78%  { stroke-dashoffset: 80; opacity: 0; }
+        80%        { opacity: 1; }
+        90%        { stroke-dashoffset: 0; opacity: 1; }
+        97%        { opacity: 0; }
+        100%       { stroke-dashoffset: 80; opacity: 0; }
+      }
+      /* ── Consumer green flash ── */
+      @keyframes consumerFlashC0 {
+        0%,  54%  { fill: #10b981; }
+        55%,  62% { fill: #34d399; }
+        63%, 100% { fill: #10b981; }
+      }
+      @keyframes consumerFlashC1 {
+        0%,  72%  { fill: #10b981; }
+        73%,  80% { fill: #34d399; }
+        81%, 100% { fill: #10b981; }
+      }
+      @keyframes consumerFlashC2 {
+        0%,  89%  { fill: #10b981; }
+        90%,  97% { fill: #34d399; }
+        98%, 100% { fill: #10b981; }
+      }
+      /* ── Group label blink ── */
+      @keyframes groupLabel {
+        0%,  10%  { opacity: 0; }
+        15%,  85% { opacity: 1; }
+        90%, 100% { opacity: 0; }
+      }
+      /* ── Producer line dash flow ── */
+      @keyframes dashFlow {
+        0%   { stroke-dashoffset: 20; }
+        100% { stroke-dashoffset: 0; }
+      }
+      .producer-box   { animation: producerPulse 6s infinite; }
+      .msg-p0  { animation: msgP0 6s infinite; }
+      .msg-p1  { animation: msgP1 6s infinite; }
+      .msg-p2  { animation: msgP2 6s infinite; }
+      .off-p0  { animation: offsetP0 6s infinite; }
+      .off-p1  { animation: offsetP1 6s infinite; }
+      .off-p2  { animation: offsetP2 6s infinite; }
+      .arrow-p0 { animation: arrowP0 6s infinite; }
+      .arrow-p1 { animation: arrowP1 6s infinite; }
+      .arrow-p2 { animation: arrowP2 6s infinite; }
+      .consumer-c0 { animation: consumerFlashC0 6s infinite; }
+      .consumer-c1 { animation: consumerFlashC1 6s infinite; }
+      .consumer-c2 { animation: consumerFlashC2 6s infinite; }
+      .group-label { animation: groupLabel 6s infinite; }
+      .prod-line { animation: dashFlow 0.6s linear infinite; }
+    </style>
+    <!-- arrowhead markers -->
+    <marker id="arrowAmber-1" markerwidth="8" markerheight="8" refx="6" refy="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#f59e0b" />
+    </marker>
+    <marker id="arrowGreen-1" markerwidth="8" markerheight="8" refx="6" refy="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#10b981" />
+    </marker>
+  </defs>
   <!-- ══════════════════════════════════════════════════
        BACKGROUND
   ══════════════════════════════════════════════════ -->
@@ -24327,7 +24269,7 @@ SDE2/Senior: skim “The Idea”, focus on “How It Works” and “Interview L
   <!-- ══════════════════════════════════════════════════
        TITLE
   ══════════════════════════════════════════════════ -->
-<p><text x="380" y="26" text-anchor="middle" font-size="14" font-weight="bold" fill="#64748b">Kafka Producer-Consumer Flow</text></p>
+  <text x="380" y="26" text-anchor="middle" font-size="14" font-weight="bold" fill="#64748b">Kafka Producer-Consumer Flow</text>
   <!-- ══════════════════════════════════════════════════
        PRODUCER  (left, x=30..130, vertically centered)
   ══════════════════════════════════════════════════ -->
@@ -24341,7 +24283,7 @@ SDE2/Senior: skim “The Idea”, focus on “How It Works” and “Interview L
   <!-- ══════════════════════════════════════════════════
        PRODUCER → TOPIC connector line
   ══════════════════════════════════════════════════ -->
-<p><line x1="130" y1="170" x2="218" y2="170" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 3" marker-end="url(#arrowAmber)" class="prod-line" /></p>
+  <line x1="130" y1="170" x2="218" y2="170" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 3" marker-end="url(#arrowAmber)" class="prod-line" />
   <!-- ══════════════════════════════════════════════════
        TOPIC BOX  (center, x=220..530)
   ══════════════════════════════════════════════════ -->
@@ -24401,11 +24343,11 @@ SDE2/Senior: skim “The Idea”, focus on “How It Works” and “Interview L
        Partition right edge x=524, Consumer left edge x=548
   ══════════════════════════════════════════════════ -->
   <!-- Arrow P0 → C0 -->
-<p><line x1="524" y1="105" x2="548" y2="105" stroke="#10b981" stroke-width="2.5" stroke-dasharray="10 4" stroke-dashoffset="80" marker-end="url(#arrowGreen)" class="arrow-p0" /></p>
+  <line x1="524" y1="105" x2="548" y2="105" stroke="#10b981" stroke-width="2.5" stroke-dasharray="10 4" stroke-dashoffset="80" marker-end="url(#arrowGreen)" class="arrow-p0" />
   <!-- Arrow P1 → C1 -->
-<p><line x1="524" y1="166" x2="548" y2="166" stroke="#10b981" stroke-width="2.5" stroke-dasharray="10 4" stroke-dashoffset="80" marker-end="url(#arrowGreen)" class="arrow-p1" /></p>
+  <line x1="524" y1="166" x2="548" y2="166" stroke="#10b981" stroke-width="2.5" stroke-dasharray="10 4" stroke-dashoffset="80" marker-end="url(#arrowGreen)" class="arrow-p1" />
   <!-- Arrow P2 → C2 -->
-<p><line x1="524" y1="227" x2="548" y2="227" stroke="#10b981" stroke-width="2.5" stroke-dasharray="10 4" stroke-dashoffset="80" marker-end="url(#arrowGreen)" class="arrow-p2" /></p>
+  <line x1="524" y1="227" x2="548" y2="227" stroke="#10b981" stroke-width="2.5" stroke-dasharray="10 4" stroke-dashoffset="80" marker-end="url(#arrowGreen)" class="arrow-p2" />
   <!-- ══════════════════════════════════════════════════
        CONSUMER GROUP BOX  (right, x=546..730)
   ══════════════════════════════════════════════════ -->
@@ -24443,7 +24385,7 @@ SDE2/Senior: skim “The Idea”, focus on “How It Works” and “Interview L
   <!-- Offset text -->
   <text x="470" y="322" font-size="9" fill="#92400e">offset: N</text>
   <text x="510" y="322" font-size="9" fill="#64748b">= committed read position</text>
-
+</svg>
 <hr>
 <h4 id="the-idea-29"><a class="header" href="#the-idea-29">The Idea</a></h4>
 <p>Imagine a city’s postal sorting office that never throws away any letter — it just stacks them in numbered slots. Every letter that arrives gets a unique slot number, and that number never changes. If you want to re-read letter number 42, it’s still there. Multiple delivery teams can each keep their own bookmark (saying “I’ve read up to slot 42”) and work independently without interfering with each other.</p>
@@ -26471,7 +26413,7 @@ public ProducerFactory&lt;String, String&gt; highThroughputProducerFactory() {
 <hr>
 <p><strong>Quick Revision (one line):</strong>
 Maximize producer throughput with larger batches (<code>batch.size</code>), <code>linger.ms</code>, and <code>lz4</code> compression; consumer throughput with concurrency and larger fetch sizes; broker efficiency by keeping JVM heap at 4–8 GB to maximize OS page cache for zero-copy reads.</p>
-</style></defs></svg><div style="break-before: page; page-break-before: always;"></div>
+<div style="break-before: page; page-break-before: always;"></div>
 <h1 id="volume-3-backend-systems-4"><a class="header" href="#volume-3-backend-systems-4">Volume 3: Backend Systems</a></h1>
 <h1 id="chapter-12-redis--caching-strategies"><a class="header" href="#chapter-12-redis--caching-strategies">Chapter 12: Redis &amp; Caching Strategies</a></h1>
 <hr>
